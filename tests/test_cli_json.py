@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
+import pytest
 from typer.testing import CliRunner
 
 from sifty.cli.app import app
@@ -33,6 +35,49 @@ def test_doctor_json_keys():
     assert result.exit_code == 0
     data = json.loads(result.stdout)
     assert {"administrator", "winget", "ollama_reachable"} <= set(data)
+
+
+@pytest.fixture
+def organize_folder(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    monkeypatch.setenv("APPDATA", str(tmp_path / "appdata"))
+    folder = tmp_path / "files"
+    folder.mkdir()
+    return folder
+
+
+def test_organize_preview_json_lists_the_entire_plan(organize_folder: Path) -> None:
+    files = [organize_folder / f"document-{index}.txt" for index in range(51)]
+    for file in files:
+        file.touch()
+
+    result = runner.invoke(app, ["--json", "organize", "preview", str(organize_folder)])
+
+    assert result.exit_code == 0
+    assert len(result.stdout.splitlines()) == 1
+    rows = json.loads(result.stdout)
+    assert len(rows) == len(files)
+    assert {row["src"]: row["dest"] for row in rows} == {
+        str(file): str(organize_folder / "Documents" / file.name) for file in files
+    }
+    assert set(organize_folder.iterdir()) == set(files)
+
+
+def test_organize_preview_json_emits_an_empty_plan(organize_folder: Path) -> None:
+    result = runner.invoke(app, ["--json", "organize", "preview", str(organize_folder)])
+
+    assert result.exit_code == 0
+    assert result.stdout == "[]\n"
+
+
+def test_organize_preview_keeps_human_output(organize_folder: Path) -> None:
+    (organize_folder / "picture.png").touch()
+
+    result = runner.invoke(app, ["organize", "preview", str(organize_folder)])
+
+    assert result.exit_code == 0
+    assert "picture.png" in result.stdout
+    assert "Images" in result.stdout
+    assert "Dry-run" in result.stdout
 
 
 def _pin_ollama_client(monkeypatch, *, reachable: bool, models: list[str]) -> None:

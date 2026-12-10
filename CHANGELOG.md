@@ -4,6 +4,24 @@ All notable changes to Sifty. The format loosely follows
 [Keep a Changelog](https://keepachangelog.com); versions before the first
 public release were development milestones.
 
+## [Unreleased]
+
+### Added
+
+- **`sifty debloat`**: turn off Windows ads, tracking and AI extras with 22
+  tweaks across privacy, ads and suggestions, AI (Copilot, Recall, Bing in
+  Start) and Explorer. Sifty saves every old value before it writes, so
+  `sifty debloat undo` puts things back exactly, including deleting values and
+  keys that weren't there before. Presets: `privacy`, `no-ads` and
+  `recommended`. Changes are previewed unless you pass `--apply`, and
+  `--restore-point` creates a System Restore point first.
+- **Preinstalled app removal**: `sifty debloat apps` removes apps like News,
+  Weather, Clipchamp and Copilot for your account. Only a fixed list can be
+  removed; the Store, App Installer and core tools never can. Undo reinstalls
+  them from the Microsoft Store.
+- **Debloat and Preinstalled tabs in the TUI**, under Apps.
+- **The AI agent can list, apply and undo tweaks**, by id from the catalog only.
+
 ## [0.10.1] - 2026-12
 
 ### Fixed

@@ -580,3 +580,25 @@ async def test_ai_tool_permissions_panel_cycles_policy():
         await pilot.click("#toggle-policies")
         await pilot.pause()
         assert table.display is False
+
+
+async def test_theme_choice_is_saved_and_restored():
+    from sifty.infra.config import read_user_config
+
+    async with _make_app().run_test() as pilot:
+        assert pilot.app.theme == "sifty"
+        assert "tui" not in read_user_config()  # startup alone writes nothing
+        pilot.app.theme = "nord"
+        await pilot.pause()
+    assert read_user_config()["tui"]["theme"] == "nord"
+
+    async with _make_app().run_test() as pilot:
+        assert pilot.app.theme == "nord"
+
+
+async def test_unknown_saved_theme_falls_back_to_sifty():
+    from sifty.infra.config import save_user_config
+
+    save_user_config({"tui": {"theme": "no-such-theme"}, "ai": {"model": "x"}})
+    async with _make_app().run_test() as pilot:
+        assert pilot.app.theme == "sifty"

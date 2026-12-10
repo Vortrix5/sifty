@@ -3,19 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sifty - sift the junk from the keep</title>
-  <meta name="description" content="An open source Windows maintenance CLI and TUI that cleans junk, finds duplicates, manages apps and updates, and purges dev clutter. Dry-run by default, Recycle Bin only, with undo.">
+  <title>Sifty: free Windows cleaner and debloater that can undo everything</title>
+  <meta name="description" content="Sifty is a free, open-source Windows 10 and 11 cleaner. Clear junk files, debloat Windows 11, find duplicates and uninstall apps completely. Every change is previewed, files go to the Recycle Bin, and anything can be undone.">
   <link rel="canonical" href="https://sifty.tech/">
-  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="alternate icon" type="image/png" href="assets/logo.png">
+  <meta name="theme-color" content="#0a1430">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sifty - sift the junk from the keep">
-  <meta property="og:description" content="Open source Windows cleanup in your terminal. Dry-run by default, deletes only to the Recycle Bin, and every clean can be undone. The optional AI runs locally and never touches your files.">
+  <meta property="og:site_name" content="Sifty">
+  <meta property="og:title" content="Sifty: the Windows cleaner that can undo everything">
+  <meta property="og:description" content="Free and open source. Clean junk, debloat Windows 11, find duplicates. Junk falls through, your stuff stays, and every change can be undone.">
   <meta property="og:url" content="https://sifty.tech/">
   <meta property="og:image" content="https://sifty.tech/assets/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sifty - sift the junk from the keep">
-  <meta name="twitter:description" content="Open source Windows cleanup in your terminal. Dry-run by default, deletes only to the Recycle Bin, and every clean can be undone.">
+  <meta name="twitter:title" content="Sifty: the Windows cleaner that can undo everything">
+  <meta name="twitter:description" content="Free and open source. Clean junk, debloat Windows 11, find duplicates, and undo any of it.">
   <meta name="twitter:image" content="https://sifty.tech/assets/social-preview.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
@@ -23,9 +29,9 @@
     "@type": "SoftwareApplication",
     "name": "Sifty",
     "operatingSystem": "Windows 10, Windows 11",
-    "applicationCategory": "DeveloperApplication",
-    "applicationSubCategory": "System maintenance utility",
-    "description": "An open source Windows maintenance CLI and TUI that cleans junk, finds duplicate files, manages apps and updates, and purges developer clutter. Dry-run by default, deletes only to the Recycle Bin, and every clean can be undone.",
+    "applicationCategory": "UtilitiesApplication",
+    "applicationSubCategory": "PC cleaner and Windows debloater",
+    "description": "A free, open-source Windows cleaner and debloater. Clears junk files, removes bloatware, turns off ads and tracking, finds duplicates and uninstalls apps with their leftovers. Changes are previewed first, files go to the Recycle Bin, and everything can be undone.",
     "url": "https://sifty.tech/",
     "downloadUrl": "https://github.com/Vortrix5/sifty/releases/latest",
     "softwareVersion": "0.10.1",
@@ -36,61 +42,237 @@
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Sifty safe to use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every command previews its changes first, files only ever go to the Recycle Bin, Windows and Program Files are refused, and cleans and debloat tweaks can be undone with one command."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Sifty free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Completely. It is open source under the MIT license, with no ads, no account, no upsell and no telemetry."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Sifty a good CCleaner alternative?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It covers the same junk cleaning and uninstalling, adds Windows 11 debloat, a duplicate finder and developer cleanups, and is open source with nothing sent home."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I debloat Windows 11 without breaking it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sifty saves every registry value before it changes it and keeps a record of removed apps, so sifty debloat undo restores the exact previous state. It also skips anything that needs admin rights unless you elevate."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to use the terminal?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Download the exe and open it, or run sifty tui, to get a full-screen app with tabs and mouse support."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the AI assistant upload my files?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It is optional, runs locally through Ollama, only sees file names and sizes, and asks before it changes anything."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which Windows versions does it support?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Windows 10 and Windows 11."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
-  <a class="nav-brand" href="#top">
-    <img src="assets/logo.png" alt="Sifty logo" width="28" height="28">
-    <span>sifty</span>
-  </a>
-  <nav class="nav-links" aria-label="Page sections">
-    <a href="#features">Features</a>
-    <a href="#demo">Demo</a>
-    <a href="#safety">Safety</a>
-    <a href="#compare">Compare</a>
-    <a href="#install">Install</a>
-    <a href="guides/">Guides</a>
-  </nav>
-  <a class="nav-gh" href="https://github.com/Vortrix5/sifty" rel="noopener">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-    <span>GitHub</span>
-  </a>
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top" aria-label="Sifty home">
+      <img src="assets/logo.svg" alt="" width="30" height="30">
+      <span>sifty</span>
+    </a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#features">Features</a>
+      <a href="#debloat">Debloat</a>
+      <a href="#demo">Demo</a>
+      <a href="#safety">Safety</a>
+      <a href="#compare">Compare</a>
+      <a href="#install">Install</a>
+      <a href="guides/">Guides</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-gh" href="https://github.com/Vortrix5/sifty" rel="noopener" aria-label="Star Sifty on GitHub">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .67.42l1.88 3.8 4.2.61a.75.75 0 0 1 .41 1.28l-3.04 2.96.72 4.18a.75.75 0 0 1-1.09.79L8 12.33l-3.75 1.97a.75.75 0 0 1-1.09-.8l.72-4.17L.84 6.37a.75.75 0 0 1 .42-1.28l4.2-.61L7.33.67A.75.75 0 0 1 8 .25z"/></svg>
+        <span data-stars>126</span><span class="gh-text">&nbsp;on GitHub</span>
+      </a>
+      <a class="btn btn-primary btn-small" href="https://github.com/Vortrix5/sifty/releases/latest" rel="noopener">Download</a>
+    </div>
+  </div>
 </header>
 
-<main id="top">
+<main id="main">
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-copy">
-      <h1 class="wordmark">sifty<span class="caret" aria-hidden="true"></span></h1>
-      <p class="tagline">sift the junk from the keep</p>
-      <p class="lede">
-        An open source cleanup tool for Windows that lives in your terminal.
-        It finds junk files, duplicates, leftover apps and dev clutter, previews
-        everything before touching it, and only ever deletes to the Recycle Bin,
-        so a clean can always be undone.
-      </p>
-      <div class="install-pill">
-        <code>pipx install sifty</code>
-        <button class="copy-btn" data-copy="pipx install sifty" aria-label="Copy install command">copy</button>
-      </div>
+  <div id="top" class="wrap hero">
+    <div>
+      <h1 class="h-display">
+        <span class="kicker">Free Windows cleaner &amp; debloater</span>
+        Junk falls through. <span class="keep">Your stuff stays.</span>
+      </h1>
+      <p class="lede">Sifty clears temp files and caches, removes bloatware, and switches off Windows ads and tracking, while everything you care about is kept. Whatever falls lands in the Recycle Bin, so you can pull it back.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="https://github.com/Vortrix5/sifty/releases/latest" rel="noopener">Download sifty.exe</a>
-        <a class="btn btn-ghost" href="https://github.com/Vortrix5/sifty" rel="noopener">Star on GitHub</a>
+        <a class="btn btn-primary btn-lg" href="https://github.com/Vortrix5/sifty/releases/latest" rel="noopener">Download for Windows</a>
+        <a class="btn btn-ghost btn-lg" href="#demo">See it run</a>
       </div>
-      <p class="hero-fine">Works on Windows 10 and 11 with Python 3.11+, or grab the standalone exe. MIT licensed.</p>
+      <div class="install-pill">
+        <code>winget install Vortrix5.Sifty</code>
+        <button class="copy-btn" type="button" data-copy="winget install Vortrix5.Sifty" aria-label="Copy the winget install command">copy</button>
+      </div>
+      <p class="hero-fine">Windows 10 and 11. Also on pip and scoop. MIT licensed, no account, no telemetry.</p>
     </div>
 
-    <div class="hero-term">
-      <div class="term" aria-label="Terminal demo of sifty cleaning junk and undoing it">
-        <div class="term-bar">
-          <span class="term-title">sifty @ PowerShell</span>
-          <span class="term-controls" aria-hidden="true"><i>&#x2500;</i><i>&#x25A2;</i><i>&#x2715;</i></span>
+    <div class="hero-art">
+      <svg viewBox="0 0 600 560" role="img" aria-label="An isometric sieve: blue file blocks stay on the mesh while small amber junk blocks fall through into the Recycle Bin, with a dashed undo arrow looping back up">
+        <defs><clipPath id="mesh"><ellipse cx="280" cy="236" rx="168" ry="68"/></clipPath></defs>
+        <path d="M112 236v30c0 37.6 75.2 68 168 68s168-30.4 168-68v-30" fill="#14244d" stroke="#3b6cff" stroke-width="1.5"/>
+        <ellipse cx="280" cy="236" rx="168" ry="68" fill="#0d1a3c" stroke="#7fa3ff" stroke-width="2"/>
+        <g clip-path="url(#mesh)" stroke="#2c4380" stroke-width="1.2">
+          <path d="M60 160l400 200M90 145l400 200M120 130l400 200M150 115l400 200M180 100l400 200M210 85l400 200M30 175l400 200M0 190l400 200M-30 205l400 200M-60 220l400 200"/>
+          <path d="M500 160L100 360M470 145L70 345M440 130L40 330M410 115L10 315M380 100L-20 300M350 85L-50 285M530 175L130 375M560 190L160 390M590 205L190 405M620 220L220 420"/>
+        </g>
+        <g class="bob">
+          <g transform="translate(220 214)"><polygon points="0,-20 34.6,0 0,20 -34.6,0" fill="#a9c2ff"/><polygon points="-34.6,0 0,20 0,60 -34.6,40" fill="#3b6cff"/><polygon points="34.6,0 0,20 0,60 34.6,40" fill="#1d3fa8"/></g>
+          <g transform="translate(300 190) scale(1.15)"><polygon points="0,-20 34.6,0 0,20 -34.6,0" fill="#a9c2ff"/><polygon points="-34.6,0 0,20 0,60 -34.6,40" fill="#3b6cff"/><polygon points="34.6,0 0,20 0,60 34.6,40" fill="#1d3fa8"/></g>
+          <g transform="translate(352 236) scale(.8)"><polygon points="0,-20 34.6,0 0,20 -34.6,0" fill="#a9c2ff"/><polygon points="-34.6,0 0,20 0,60 -34.6,40" fill="#3b6cff"/><polygon points="34.6,0 0,20 0,60 34.6,40" fill="#1d3fa8"/></g>
+        </g>
+        <g transform="translate(250 300)"><g class="fall"><polygon points="0,-7 12,0 0,7 -12,0" fill="#ffd29a"/><polygon points="-12,0 0,7 0,21 -12,14" fill="#ffb35c"/><polygon points="12,0 0,7 0,21 12,14" fill="#c27420"/></g></g>
+        <g transform="translate(300 310)"><g class="fall" style="animation-delay:.9s"><polygon points="0,-7 12,0 0,7 -12,0" fill="#ffd29a"/><polygon points="-12,0 0,7 0,21 -12,14" fill="#ffb35c"/><polygon points="12,0 0,7 0,21 12,14" fill="#c27420"/></g></g>
+        <g transform="translate(275 296)"><g class="fall" style="animation-delay:1.8s"><polygon points="0,-5 9,0 0,5 -9,0" fill="#ffd29a"/><polygon points="-9,0 0,5 0,15 -9,10" fill="#ffb35c"/><polygon points="9,0 0,5 0,15 9,10" fill="#c27420"/></g></g>
+        <g transform="translate(325 302)"><g class="fall" style="animation-delay:2.7s"><polygon points="0,-6 10,0 0,6 -10,0" fill="#ffd29a"/><polygon points="-10,0 0,6 0,17 -10,11" fill="#ffb35c"/><polygon points="10,0 0,6 0,17 10,11" fill="#c27420"/></g></g>
+        <g transform="translate(232 305)"><g class="fall" style="animation-delay:2.2s"><polygon points="0,-5 9,0 0,5 -9,0" fill="#ffd29a"/><polygon points="-9,0 0,5 0,15 -9,10" fill="#ffb35c"/><polygon points="9,0 0,5 0,15 9,10" fill="#c27420"/></g></g>
+        <g transform="translate(280 452)">
+          <polygon points="-110,0 0,55 0,120 -110,65" fill="#1a2c5c"/><polygon points="110,0 0,55 0,120 110,65" fill="#11204a"/>
+          <polygon points="0,-55 110,0 0,55 -110,0" fill="#07102a" stroke="#3b6cff" stroke-width="1.5"/>
+          <text x="-96" y="70" transform="skewY(26.6)" fill="#7fa3ff">RECYCLE BIN</text>
+        </g>
+        <path class="dash" d="M392 488C520 470 560 330 462 262" fill="none" stroke="#ffb35c" stroke-width="2"/>
+        <polygon points="452,252 474,256 462,274" fill="#ffb35c"/>
+        <text x="496" y="412" fill="#ffb35c">sifty undo</text>
+        <path d="M300 150V70H180" fill="none" stroke="#7fa3ff"/><circle cx="300" cy="150" r="3" fill="#7fa3ff"/>
+        <text x="40" y="66" fill="#b5c2e3">Documents · kept</text>
+        <path d="M232 312H70v-30" fill="none" stroke="#ffb35c"/><circle cx="232" cy="312" r="3" fill="#ffb35c"/>
+        <text x="20" y="274" fill="#b5c2e3">temp · 537 MB</text>
+      </svg>
+    </div>
+  </div>
+
+  <section class="proof" aria-label="Project facts">
+    <div class="wrap proof-grid">
+      <div class="proof-item"><div class="proof-label">GitHub stars</div><div class="proof-value" data-stars>126</div></div>
+      <div class="proof-item"><div class="proof-label">Contributors</div><div class="proof-value">13</div></div>
+      <div class="proof-item"><div class="proof-label">Reversible tweaks</div><div class="proof-value">22</div></div>
+      <div class="proof-item"><div class="proof-label">Permanent deletes</div><div class="proof-value amber">0</div></div>
+    </div>
+  </section>
+
+  <section id="features" class="wrap section">
+    <div class="section-head">
+      <p class="eyebrow">What Sifty cleans</p>
+      <h2 class="h-display">What falls through the mesh</h2>
+      <p>One small tool for the jobs people usually need five apps for. Each runs as a preview first.</p>
+    </div>
+
+    <div class="bento">
+      <a class="hud tile tile-wide" href="guides/windows-temp-files-safe-to-delete.html">
+        <svg class="iso" viewBox="41 -19 404 364" role="img" aria-label="Isometric bar chart: browser caches 1.2 GB, user temp files 537 MB, OneDrive logs 83 MB"><polygon points="170.0,160.0 350.1,264.0 237.5,329.0 57.4,225.0" fill="#0f1b3d" stroke="#22345f"></polygon><path d="M192.5 173.0L79.9 238.0" stroke="#1c2c55"></path><path d="M215.0 186.0L102.5 251.0" stroke="#1c2c55"></path><path d="M237.5 199.0L125.0 264.0" stroke="#1c2c55"></path><path d="M260.1 212.0L147.5 277.0" stroke="#1c2c55"></path><path d="M282.6 225.0L170.0 290.0" stroke="#1c2c55"></path><path d="M305.1 238.0L192.5 303.0" stroke="#1c2c55"></path><path d="M327.6 251.0L215.0 316.0" stroke="#1c2c55"></path><path d="M147.5 173.0L327.6 277.0" stroke="#1c2c55"></path><path d="M125.0 186.0L305.1 290.0" stroke="#1c2c55"></path><path d="M102.5 199.0L282.6 303.0" stroke="#1c2c55"></path><path d="M79.9 212.0L260.1 316.0" stroke="#1c2c55"></path><g class="grow"><polygon points="113.7,218.5 149.7,239.3 149.7,93.7 113.7,72.9" fill="#ffb35c"></polygon><polygon points="194.8,213.3 149.7,239.3 149.7,93.7 194.8,67.7" fill="#c27420"></polygon><polygon points="158.7,46.9 194.8,67.7 149.7,93.7 113.7,72.9" fill="#ffd29a"></polygon></g><path d="M195 68h14" stroke="#ffb35c"></path><text x="215" y="69" text-anchor="start" class="iso-label" fill="#ffd29a">1.2 GB</text><text x="215" y="86" text-anchor="start" class="iso-label" fill="#b5c2e3">Browser caches</text><g class="grow"><polygon points="167.7,249.7 203.8,270.5 203.8,202.9 167.7,182.1" fill="#ffb35c"></polygon><polygon points="248.8,244.5 203.8,270.5 203.8,202.9 248.8,176.9" fill="#c27420"></polygon><polygon points="212.8,156.1 248.8,176.9 203.8,202.9 167.7,182.1" fill="#ffd29a"></polygon></g><path d="M249 177h14" stroke="#ffb35c"></path><text x="269" y="178" text-anchor="start" class="iso-label" fill="#ffd29a">537 MB</text><text x="269" y="195" text-anchor="start" class="iso-label" fill="#b5c2e3">User temp</text><g class="grow"><polygon points="221.8,280.9 257.8,301.7 257.8,287.4 221.8,266.6" fill="#ffb35c"></polygon><polygon points="302.8,275.7 257.8,301.7 257.8,287.4 302.8,261.4" fill="#c27420"></polygon><polygon points="266.8,240.6 302.8,261.4 257.8,287.4 221.8,266.6" fill="#ffd29a"></polygon></g><path d="M303 261h14" stroke="#ffb35c"></path><text x="323" y="262" text-anchor="start" class="iso-label" fill="#ffd29a">83 MB</text><text x="323" y="279" text-anchor="start" class="iso-label" fill="#b5c2e3">OneDrive logs</text></svg>
+        <span class="cmd">sifty junk clean</span>
+        <h3>Junk file cleaner</h3>
+        <p>Temp files, browser caches, Windows Update leftovers, thumbnail caches and crash dumps across 14+ places Windows never empties. The numbers above are a real scan.</p>
+        <span class="more">What is safe to delete →</span>
+      </a>
+      <a id="debloat" class="hud tile tile-mid" href="guides/debloat-windows-11-safely.html">
+        <svg class="iso" viewBox="24 54 292 232" role="img" aria-label="A grid of app tiles where three amber tiles lift away: ads, Copilot and Bing switched off"><polygon points="170.0,120.0 299.9,195.0 170.0,270.0 40.1,195.0" fill="#0f1b3d" stroke="#22345f"></polygon><path d="M196.0 135.0L66.1 210.0" stroke="#1c2c55"></path><path d="M222.0 150.0L92.1 225.0" stroke="#1c2c55"></path><path d="M247.9 165.0L118.0 240.0" stroke="#1c2c55"></path><path d="M273.9 180.0L144.0 255.0" stroke="#1c2c55"></path><path d="M144.0 135.0L273.9 210.0" stroke="#1c2c55"></path><path d="M118.0 150.0L247.9 225.0" stroke="#1c2c55"></path><path d="M92.1 165.0L222.0 240.0" stroke="#1c2c55"></path><path d="M66.1 180.0L196.0 255.0" stroke="#1c2c55"></path><polygon points="141.4,151.5 170.0,168.0 170.0,157.5 141.4,141.0" fill="#3b6cff"></polygon><polygon points="198.6,151.5 170.0,168.0 170.0,157.5 198.6,141.0" fill="#1d3fa8"></polygon><polygon points="170.0,124.5 198.6,141.0 170.0,157.5 141.4,141.0" fill="#a9c2ff"></polygon><g class="lift lift0"><polygon points="105.0,172.5 133.6,189.0 133.6,178.5 105.0,162.0" fill="#ffb35c"></polygon><polygon points="162.2,172.5 133.6,189.0 133.6,178.5 162.2,162.0" fill="#c27420"></polygon><polygon points="133.6,145.5 162.2,162.0 133.6,178.5 105.0,162.0" fill="#ffd29a"></polygon></g><polygon points="177.8,172.5 206.4,189.0 206.4,178.5 177.8,162.0" fill="#3b6cff"></polygon><polygon points="235.0,172.5 206.4,189.0 206.4,178.5 235.0,162.0" fill="#1d3fa8"></polygon><polygon points="206.4,145.5 235.0,162.0 206.4,178.5 177.8,162.0" fill="#a9c2ff"></polygon><polygon points="68.7,193.5 97.3,210.0 97.3,199.5 68.7,183.0" fill="#3b6cff"></polygon><polygon points="125.8,193.5 97.3,210.0 97.3,199.5 125.8,183.0" fill="#1d3fa8"></polygon><polygon points="97.3,166.5 125.8,183.0 97.3,199.5 68.7,183.0" fill="#a9c2ff"></polygon><polygon points="141.4,193.5 170.0,210.0 170.0,199.5 141.4,183.0" fill="#3b6cff"></polygon><polygon points="198.6,193.5 170.0,210.0 170.0,199.5 198.6,183.0" fill="#1d3fa8"></polygon><polygon points="170.0,166.5 198.6,183.0 170.0,199.5 141.4,183.0" fill="#a9c2ff"></polygon><g class="lift lift2"><polygon points="214.2,193.5 242.7,210.0 242.7,199.5 214.2,183.0" fill="#ffb35c"></polygon><polygon points="271.3,193.5 242.7,210.0 242.7,199.5 271.3,183.0" fill="#c27420"></polygon><polygon points="242.7,166.5 271.3,183.0 242.7,199.5 214.2,183.0" fill="#ffd29a"></polygon></g><g class="lift lift1"><polygon points="105.0,214.5 133.6,231.0 133.6,220.5 105.0,204.0" fill="#ffb35c"></polygon><polygon points="162.2,214.5 133.6,231.0 133.6,220.5 162.2,204.0" fill="#c27420"></polygon><polygon points="133.6,187.5 162.2,204.0 133.6,220.5 105.0,204.0" fill="#ffd29a"></polygon></g><polygon points="177.8,214.5 206.4,231.0 206.4,220.5 177.8,204.0" fill="#3b6cff"></polygon><polygon points="235.0,214.5 206.4,231.0 206.4,220.5 235.0,204.0" fill="#1d3fa8"></polygon><polygon points="206.4,187.5 235.0,204.0 206.4,220.5 177.8,204.0" fill="#a9c2ff"></polygon><polygon points="141.4,235.5 170.0,252.0 170.0,241.5 141.4,225.0" fill="#3b6cff"></polygon><polygon points="198.6,235.5 170.0,252.0 170.0,241.5 198.6,225.0" fill="#1d3fa8"></polygon><polygon points="170.0,208.5 198.6,225.0 170.0,241.5 141.4,225.0" fill="#a9c2ff"></polygon></svg>
+        <span class="cmd">sifty debloat</span>
+        <h3>Debloat Windows 11<span class="tag">New</span></h3>
+        <p>Switch off Start menu ads, tracking, Copilot and Bing in search, and remove preinstalled apps. 22 tweaks, each saved first and reversible.</p>
+        <span class="more">Debloat Windows 11 safely →</span>
+      </a>
+      <a class="hud tile" href="guides/what-to-delete-c-drive.html">
+        <svg class="iso" viewBox="24 -107 309 343" role="img" aria-label="A drive drawn as stacked slices with the junk slice on top"><polygon points="170.0,70.0 299.9,145.0 170.0,220.0 40.1,145.0" fill="#0f1b3d" stroke="#22345f"></polygon><path d="M196.0 85.0L66.1 160.0" stroke="#1c2c55"></path><path d="M222.0 100.0L92.1 175.0" stroke="#1c2c55"></path><path d="M247.9 115.0L118.0 190.0" stroke="#1c2c55"></path><path d="M273.9 130.0L144.0 205.0" stroke="#1c2c55"></path><path d="M144.0 85.0L273.9 160.0" stroke="#1c2c55"></path><path d="M118.0 100.0L247.9 175.0" stroke="#1c2c55"></path><path d="M92.1 115.0L222.0 190.0" stroke="#1c2c55"></path><path d="M66.1 130.0L196.0 205.0" stroke="#1c2c55"></path><polygon points="102.5,145.0 170.0,184.0 170.0,142.0 102.5,103.0" fill="#1c2c55"></polygon><polygon points="237.5,145.0 170.0,184.0 170.0,142.0 237.5,103.0" fill="#13224a"></polygon><polygon points="170.0,64.0 237.5,103.0 170.0,142.0 102.5,103.0" fill="#2a3d70"></polygon><polygon points="102.5,103.0 170.0,142.0 170.0,109.0 102.5,70.0" fill="#3b6cff"></polygon><polygon points="237.5,103.0 170.0,142.0 170.0,109.0 237.5,70.0" fill="#1d3fa8"></polygon><polygon points="170.0,31.0 237.5,70.0 170.0,109.0 102.5,70.0" fill="#a9c2ff"></polygon><polygon points="102.5,70.0 170.0,109.0 170.0,61.0 102.5,22.0" fill="#3557c9"></polygon><polygon points="237.5,70.0 170.0,109.0 170.0,61.0 237.5,22.0" fill="#22398c"></polygon><polygon points="170.0,-17.0 237.5,22.0 170.0,61.0 102.5,22.0" fill="#7fa3ff"></polygon><polygon points="102.5,22.0 170.0,61.0 170.0,37.0 102.5,-2.0" fill="#ffb35c"></polygon><polygon points="237.5,22.0 170.0,61.0 170.0,37.0 237.5,-2.0" fill="#c27420"></polygon><polygon points="170.0,-41.0 237.5,-2.0 170.0,37.0 102.5,-2.0" fill="#ffd29a"></polygon><path d="M238 10h40" stroke="#ffb35c"></path><text x="284" y="14" text-anchor="start" class="iso-label" fill="#ffd29a">junk</text></svg>
+        <span class="cmd">sifty disk</span>
+        <h3>Disk analyzer</h3>
+        <p>How full each drive is, the biggest files and folders, and what can go.</p>
+        <span class="more">Free up your C: drive →</span>
+      </a>
+      <a class="hud tile" href="guides/remove-leftover-files-after-uninstall.html">
+        <svg class="iso" viewBox="24 26 292 250" role="img" aria-label="An app box lifting away, leaving small amber leftovers on the floor"><polygon points="170.0,110.0 299.9,185.0 170.0,260.0 40.1,185.0" fill="#0f1b3d" stroke="#22345f"></polygon><path d="M196.0 125.0L66.1 200.0" stroke="#1c2c55"></path><path d="M222.0 140.0L92.1 215.0" stroke="#1c2c55"></path><path d="M247.9 155.0L118.0 230.0" stroke="#1c2c55"></path><path d="M273.9 170.0L144.0 245.0" stroke="#1c2c55"></path><path d="M144.0 125.0L273.9 200.0" stroke="#1c2c55"></path><path d="M118.0 140.0L247.9 215.0" stroke="#1c2c55"></path><path d="M92.1 155.0L222.0 230.0" stroke="#1c2c55"></path><path d="M66.1 170.0L196.0 245.0" stroke="#1c2c55"></path><g class="float"><polygon points="118.0,170.0 170.0,200.0 170.0,152.0 118.0,122.0" fill="#3b6cff"></polygon><polygon points="222.0,170.0 170.0,200.0 170.0,152.0 222.0,122.0" fill="#1d3fa8"></polygon><polygon points="170.0,92.0 222.0,122.0 170.0,152.0 118.0,122.0" fill="#a9c2ff"></polygon></g><polygon points="218.1,190.2 227.2,195.5 227.2,186.5 218.1,181.2" fill="#ffb35c"></polygon><polygon points="236.3,190.2 227.2,195.5 227.2,186.5 236.3,181.2" fill="#c27420"></polygon><polygon points="227.2,176.0 236.3,181.2 227.2,186.5 218.1,181.2" fill="#ffd29a"></polygon><polygon points="199.9,209.8 209.0,215.0 209.0,206.0 199.9,200.8" fill="#ffb35c"></polygon><polygon points="218.1,209.8 209.0,215.0 209.0,206.0 218.1,200.8" fill="#c27420"></polygon><polygon points="209.0,195.5 218.1,200.8 209.0,206.0 199.9,200.8" fill="#ffd29a"></polygon><polygon points="155.7,217.2 164.8,222.5 164.8,213.5 155.7,208.2" fill="#ffb35c"></polygon><polygon points="173.9,217.2 164.8,222.5 164.8,213.5 173.9,208.2" fill="#c27420"></polygon><polygon points="164.8,203.0 173.9,208.2 164.8,213.5 155.7,208.2" fill="#ffd29a"></polygon><polygon points="101.2,191.7 110.2,197.0 110.2,188.0 101.2,182.7" fill="#ffb35c"></polygon><polygon points="119.3,191.8 110.2,197.0 110.2,188.0 119.3,182.8" fill="#c27420"></polygon><polygon points="110.2,177.5 119.3,182.8 110.2,188.0 101.2,182.7" fill="#ffd29a"></polygon><polygon points="121.9,209.8 131.0,215.0 131.0,206.0 121.9,200.8" fill="#ffb35c"></polygon><polygon points="140.1,209.8 131.0,215.0 131.0,206.0 140.1,200.8" fill="#c27420"></polygon><polygon points="131.0,195.5 140.1,200.8 131.0,206.0 121.9,200.8" fill="#ffd29a"></polygon></svg>
+        <span class="cmd">sifty apps</span>
+        <h3>Uninstaller</h3>
+        <p>Remove apps through winget, then sweep the leftover folders they forget.</p>
+        <span class="more">Remove leftovers →</span>
+      </a>
+      <a class="hud tile" href="guides/delete-node-modules-windows.html">
+        <svg class="iso" viewBox="21 -4 299 264" role="img" aria-label="A large block of small cubes, some amber, standing for node_modules and build output"><polygon points="170.0,90.0 303.4,167.0 170.0,244.0 36.6,167.0" fill="#0f1b3d" stroke="#22345f"></polygon><path d="M189.1 101.0L55.7 178.0" stroke="#1c2c55"></path><path d="M208.1 112.0L74.7 189.0" stroke="#1c2c55"></path><path d="M227.2 123.0L93.8 200.0" stroke="#1c2c55"></path><path d="M246.2 134.0L112.8 211.0" stroke="#1c2c55"></path><path d="M265.3 145.0L131.9 222.0" stroke="#1c2c55"></path><path d="M284.3 156.0L150.9 233.0" stroke="#1c2c55"></path><path d="M150.9 101.0L284.3 178.0" stroke="#1c2c55"></path><path d="M131.9 112.0L265.3 189.0" stroke="#1c2c55"></path><path d="M112.8 123.0L246.2 200.0" stroke="#1c2c55"></path><path d="M93.8 134.0L227.2 211.0" stroke="#1c2c55"></path><path d="M74.7 145.0L208.1 222.0" stroke="#1c2c55"></path><path d="M55.7 156.0L189.1 233.0" stroke="#1c2c55"></path><polygon points="153.8,132.3 170.0,141.7 170.0,123.0 153.8,113.6" fill="#ffb35c"></polygon><polygon points="186.2,132.3 170.0,141.7 170.0,123.0 186.2,113.6" fill="#c27420"></polygon><polygon points="170.0,104.3 186.2,113.6 170.0,123.0 153.8,113.6" fill="#ffd29a"></polygon><polygon points="135.7,142.8 151.9,152.1 151.9,133.4 135.7,124.1" fill="#3b6cff"></polygon><polygon points="168.1,142.8 151.9,152.1 151.9,133.4 168.1,124.1" fill="#1d3fa8"></polygon><polygon points="151.9,114.7 168.1,124.1 151.9,133.4 135.7,124.1" fill="#a9c2ff"></polygon><polygon points="171.9,142.8 188.1,152.1 188.1,133.4 171.9,124.1" fill="#3b6cff"></polygon><polygon points="204.3,142.8 188.1,152.1 188.1,133.4 204.3,124.1" fill="#1d3fa8"></polygon><polygon points="188.1,114.7 204.3,124.1 188.1,133.4 171.9,124.1" fill="#a9c2ff"></polygon><polygon points="117.6,153.2 133.8,162.6 133.8,143.9 117.6,134.6" fill="#3b6cff"></polygon><polygon points="150.0,153.2 133.8,162.6 133.8,143.9 150.0,134.6" fill="#1d3fa8"></polygon><polygon points="133.8,125.2 150.0,134.6 133.8,143.9 117.6,134.6" fill="#a9c2ff"></polygon><polygon points="153.8,153.2 170.0,162.6 170.0,143.9 153.8,134.6" fill="#ffb35c"></polygon><polygon points="186.2,153.2 170.0,162.6 170.0,143.9 186.2,134.6" fill="#c27420"></polygon><polygon points="170.0,125.2 186.2,134.6 170.0,143.9 153.8,134.6" fill="#ffd29a"></polygon><polygon points="190.0,153.2 206.2,162.6 206.2,143.9 190.0,134.6" fill="#3b6cff"></polygon><polygon points="222.4,153.2 206.2,162.6 206.2,143.9 222.4,134.6" fill="#1d3fa8"></polygon><polygon points="206.2,125.2 222.4,134.6 206.2,143.9 190.0,134.6" fill="#a9c2ff"></polygon><polygon points="99.5,163.7 115.7,173.0 115.7,154.3 99.5,145.0" fill="#3b6cff"></polygon><polygon points="131.9,163.7 115.7,173.0 115.7,154.3 131.9,145.0" fill="#1d3fa8"></polygon><polygon points="115.7,135.6 131.9,145.0 115.7,154.3 99.5,145.0" fill="#a9c2ff"></polygon><polygon points="135.7,163.7 151.9,173.1 151.9,154.4 135.7,145.0" fill="#3b6cff"></polygon><polygon points="168.1,163.7 151.9,173.1 151.9,154.4 168.1,145.0" fill="#1d3fa8"></polygon><polygon points="151.9,135.6 168.1,145.0 151.9,154.4 135.7,145.0" fill="#a9c2ff"></polygon><polygon points="171.9,163.7 188.1,173.1 188.1,154.4 171.9,145.0" fill="#3b6cff"></polygon><polygon points="204.3,163.7 188.1,173.1 188.1,154.4 204.3,145.0" fill="#1d3fa8"></polygon><polygon points="188.1,135.6 204.3,145.0 188.1,154.4 171.9,145.0" fill="#a9c2ff"></polygon><polygon points="208.1,163.7 224.3,173.0 224.3,154.3 208.1,145.0" fill="#3b6cff"></polygon><polygon points="240.5,163.7 224.3,173.0 224.3,154.3 240.5,145.0" fill="#1d3fa8"></polygon><polygon points="224.3,135.6 240.5,145.0 224.3,154.3 208.1,145.0" fill="#a9c2ff"></polygon><polygon points="117.6,174.1 133.8,183.5 133.8,164.8 117.6,155.4" fill="#3b6cff"></polygon><polygon points="150.0,174.1 133.8,183.5 133.8,164.8 150.0,155.4" fill="#1d3fa8"></polygon><polygon points="133.8,146.1 150.0,155.4 133.8,164.8 117.6,155.4" fill="#a9c2ff"></polygon><polygon points="153.8,174.1 170.0,183.5 170.0,164.8 153.8,155.4" fill="#ffb35c"></polygon><polygon points="186.2,174.1 170.0,183.5 170.0,164.8 186.2,155.4" fill="#c27420"></polygon><polygon points="170.0,146.1 186.2,155.4 170.0,164.8 153.8,155.4" fill="#ffd29a"></polygon><polygon points="190.0,174.1 206.2,183.5 206.2,164.8 190.0,155.4" fill="#3b6cff"></polygon><polygon points="222.4,174.1 206.2,183.5 206.2,164.8 222.4,155.4" fill="#1d3fa8"></polygon><polygon points="206.2,146.1 222.4,155.4 206.2,164.8 190.0,155.4" fill="#a9c2ff"></polygon><polygon points="135.7,184.6 151.9,193.9 151.9,175.2 135.7,165.9" fill="#3b6cff"></polygon><polygon points="168.1,184.6 151.9,193.9 151.9,175.2 168.1,165.9" fill="#1d3fa8"></polygon><polygon points="151.9,156.6 168.1,165.9 151.9,175.2 135.7,165.9" fill="#a9c2ff"></polygon><polygon points="171.9,184.6 188.1,193.9 188.1,175.2 171.9,165.9" fill="#3b6cff"></polygon><polygon points="204.3,184.6 188.1,193.9 188.1,175.2 204.3,165.9" fill="#1d3fa8"></polygon><polygon points="188.1,156.6 204.3,165.9 188.1,175.2 171.9,165.9" fill="#a9c2ff"></polygon><polygon points="153.8,195.0 170.0,204.4 170.0,185.7 153.8,176.3" fill="#ffb35c"></polygon><polygon points="186.2,195.0 170.0,204.4 170.0,185.7 186.2,176.3" fill="#c27420"></polygon><polygon points="170.0,167.0 186.2,176.3 170.0,185.7 153.8,176.3" fill="#ffd29a"></polygon><polygon points="153.8,111.4 170.0,120.8 170.0,102.1 153.8,92.8" fill="#3b6cff"></polygon><polygon points="186.2,111.4 170.0,120.8 170.0,102.1 186.2,92.8" fill="#1d3fa8"></polygon><polygon points="170.0,83.4 186.2,92.8 170.0,102.1 153.8,92.8" fill="#a9c2ff"></polygon><polygon points="135.7,121.9 151.9,131.2 151.9,112.5 135.7,103.2" fill="#3b6cff"></polygon><polygon points="168.1,121.9 151.9,131.2 151.9,112.5 168.1,103.2" fill="#1d3fa8"></polygon><polygon points="151.9,93.8 168.1,103.2 151.9,112.5 135.7,103.2" fill="#a9c2ff"></polygon><polygon points="171.9,121.9 188.1,131.2 188.1,112.5 171.9,103.2" fill="#3b6cff"></polygon><polygon points="204.3,121.9 188.1,131.2 188.1,112.5 204.3,103.2" fill="#1d3fa8"></polygon><polygon points="188.1,93.8 204.3,103.2 188.1,112.5 171.9,103.2" fill="#a9c2ff"></polygon><polygon points="117.6,132.3 133.8,141.7 133.8,123.0 117.6,113.7" fill="#3b6cff"></polygon><polygon points="150.0,132.3 133.8,141.7 133.8,123.0 150.0,113.7" fill="#1d3fa8"></polygon><polygon points="133.8,104.3 150.0,113.7 133.8,123.0 117.6,113.7" fill="#a9c2ff"></polygon><polygon points="153.8,132.3 170.0,141.7 170.0,123.0 153.8,113.7" fill="#3b6cff"></polygon><polygon points="186.2,132.3 170.0,141.7 170.0,123.0 186.2,113.7" fill="#1d3fa8"></polygon><polygon points="170.0,104.3 186.2,113.7 170.0,123.0 153.8,113.7" fill="#a9c2ff"></polygon><polygon points="190.0,132.3 206.2,141.7 206.2,123.0 190.0,113.7" fill="#ffb35c"></polygon><polygon points="222.4,132.3 206.2,141.7 206.2,123.0 222.4,113.7" fill="#c27420"></polygon><polygon points="206.2,104.3 222.4,113.7 206.2,123.0 190.0,113.7" fill="#ffd29a"></polygon><polygon points="99.5,142.8 115.7,152.1 115.7,133.4 99.5,124.1" fill="#ffb35c"></polygon><polygon points="131.9,142.8 115.7,152.1 115.7,133.4 131.9,124.1" fill="#c27420"></polygon><polygon points="115.7,114.7 131.9,124.1 115.7,133.4 99.5,124.1" fill="#ffd29a"></polygon><polygon points="135.7,142.8 151.9,152.2 151.9,133.5 135.7,124.1" fill="#3b6cff"></polygon><polygon points="168.1,142.8 151.9,152.2 151.9,133.5 168.1,124.1" fill="#1d3fa8"></polygon><polygon points="151.9,114.7 168.1,124.1 151.9,133.5 135.7,124.1" fill="#a9c2ff"></polygon><polygon points="171.9,142.8 188.1,152.2 188.1,133.5 171.9,124.1" fill="#3b6cff"></polygon><polygon points="204.3,142.8 188.1,152.2 188.1,133.5 204.3,124.1" fill="#1d3fa8"></polygon><polygon points="188.1,114.7 204.3,124.1 188.1,133.5 171.9,124.1" fill="#a9c2ff"></polygon><polygon points="208.1,142.8 224.3,152.1 224.3,133.4 208.1,124.1" fill="#3b6cff"></polygon><polygon points="240.5,142.8 224.3,152.1 224.3,133.4 240.5,124.1" fill="#1d3fa8"></polygon><polygon points="224.3,114.7 240.5,124.1 224.3,133.4 208.1,124.1" fill="#a9c2ff"></polygon><polygon points="117.6,153.2 133.8,162.6 133.8,143.9 117.6,134.5" fill="#3b6cff"></polygon><polygon points="150.0,153.2 133.8,162.6 133.8,143.9 150.0,134.5" fill="#1d3fa8"></polygon><polygon points="133.8,125.2 150.0,134.5 133.8,143.9 117.6,134.5" fill="#a9c2ff"></polygon><polygon points="153.8,153.2 170.0,162.6 170.0,143.9 153.8,134.5" fill="#3b6cff"></polygon><polygon points="186.2,153.2 170.0,162.6 170.0,143.9 186.2,134.5" fill="#1d3fa8"></polygon><polygon points="170.0,125.2 186.2,134.5 170.0,143.9 153.8,134.5" fill="#a9c2ff"></polygon><polygon points="190.0,153.2 206.2,162.6 206.2,143.9 190.0,134.5" fill="#ffb35c"></polygon><polygon points="222.4,153.2 206.2,162.6 206.2,143.9 222.4,134.5" fill="#c27420"></polygon><polygon points="206.2,125.2 222.4,134.5 206.2,143.9 190.0,134.5" fill="#ffd29a"></polygon><polygon points="135.7,163.7 151.9,173.0 151.9,154.3 135.7,145.0" fill="#3b6cff"></polygon><polygon points="168.1,163.7 151.9,173.0 151.9,154.3 168.1,145.0" fill="#1d3fa8"></polygon><polygon points="151.9,135.7 168.1,145.0 151.9,154.3 135.7,145.0" fill="#a9c2ff"></polygon><polygon points="171.9,163.7 188.1,173.0 188.1,154.3 171.9,145.0" fill="#3b6cff"></polygon><polygon points="204.3,163.7 188.1,173.0 188.1,154.3 204.3,145.0" fill="#1d3fa8"></polygon><polygon points="188.1,135.7 204.3,145.0 188.1,154.3 171.9,145.0" fill="#a9c2ff"></polygon><polygon points="153.8,174.1 170.0,183.5 170.0,164.8 153.8,155.4" fill="#3b6cff"></polygon><polygon points="186.2,174.1 170.0,183.5 170.0,164.8 186.2,155.4" fill="#1d3fa8"></polygon><polygon points="170.0,146.1 186.2,155.4 170.0,164.8 153.8,155.4" fill="#a9c2ff"></polygon><polygon points="153.8,90.5 170.0,99.9 170.0,81.2 153.8,71.8" fill="#3b6cff"></polygon><polygon points="186.2,90.5 170.0,99.9 170.0,81.2 186.2,71.8" fill="#1d3fa8"></polygon><polygon points="170.0,62.5 186.2,71.8 170.0,81.2 153.8,71.8" fill="#a9c2ff"></polygon><polygon points="117.6,111.5 133.8,120.8 133.8,102.1 117.6,92.8" fill="#3b6cff"></polygon><polygon points="150.0,111.5 133.8,120.8 133.8,102.1 150.0,92.8" fill="#1d3fa8"></polygon><polygon points="133.8,83.4 150.0,92.8 133.8,102.1 117.6,92.8" fill="#a9c2ff"></polygon><polygon points="153.8,111.5 170.0,120.8 170.0,102.1 153.8,92.8" fill="#3b6cff"></polygon><polygon points="186.2,111.5 170.0,120.8 170.0,102.1 186.2,92.8" fill="#1d3fa8"></polygon><polygon points="170.0,83.4 186.2,92.8 170.0,102.1 153.8,92.8" fill="#a9c2ff"></polygon><polygon points="190.0,111.5 206.2,120.8 206.2,102.1 190.0,92.8" fill="#3b6cff"></polygon><polygon points="222.4,111.5 206.2,120.8 206.2,102.1 222.4,92.8" fill="#1d3fa8"></polygon><polygon points="206.2,83.4 222.4,92.8 206.2,102.1 190.0,92.8" fill="#a9c2ff"></polygon><polygon points="99.5,121.9 115.7,131.2 115.7,112.5 99.5,103.2" fill="#3b6cff"></polygon><polygon points="131.9,121.9 115.7,131.2 115.7,112.5 131.9,103.2" fill="#1d3fa8"></polygon><polygon points="115.7,93.8 131.9,103.2 115.7,112.5 99.5,103.2" fill="#a9c2ff"></polygon><polygon points="135.7,121.9 151.9,131.2 151.9,112.6 135.7,103.2" fill="#ffb35c"></polygon><polygon points="168.1,121.9 151.9,131.2 151.9,112.6 168.1,103.2" fill="#c27420"></polygon><polygon points="151.9,93.8 168.1,103.2 151.9,112.6 135.7,103.2" fill="#ffd29a"></polygon><polygon points="171.9,121.9 188.1,131.2 188.1,112.6 171.9,103.2" fill="#3b6cff"></polygon><polygon points="204.3,121.9 188.1,131.2 188.1,112.6 204.3,103.2" fill="#1d3fa8"></polygon><polygon points="188.1,93.8 204.3,103.2 188.1,112.6 171.9,103.2" fill="#a9c2ff"></polygon><polygon points="208.1,121.9 224.3,131.2 224.3,112.5 208.1,103.2" fill="#3b6cff"></polygon><polygon points="240.5,121.9 224.3,131.2 224.3,112.5 240.5,103.2" fill="#1d3fa8"></polygon><polygon points="224.3,93.8 240.5,103.2 224.3,112.5 208.1,103.2" fill="#a9c2ff"></polygon><polygon points="135.7,142.8 151.9,152.1 151.9,133.4 135.7,124.1" fill="#ffb35c"></polygon><polygon points="168.1,142.8 151.9,152.1 151.9,133.4 168.1,124.1" fill="#c27420"></polygon><polygon points="151.9,114.8 168.1,124.1 151.9,133.4 135.7,124.1" fill="#ffd29a"></polygon><polygon points="171.9,142.8 188.1,152.1 188.1,133.4 171.9,124.1" fill="#3b6cff"></polygon><polygon points="204.3,142.8 188.1,152.1 188.1,133.4 204.3,124.1" fill="#1d3fa8"></polygon><polygon points="188.1,114.8 204.3,124.1 188.1,133.4 171.9,124.1" fill="#a9c2ff"></polygon><polygon points="153.8,153.2 170.0,162.6 170.0,143.9 153.8,134.5" fill="#3b6cff"></polygon><polygon points="186.2,153.2 170.0,162.6 170.0,143.9 186.2,134.5" fill="#1d3fa8"></polygon><polygon points="170.0,125.2 186.2,134.5 170.0,143.9 153.8,134.5" fill="#a9c2ff"></polygon></svg>
+        <span class="cmd">sifty purge</span>
+        <h3>Developer cleanup</h3>
+        <p>Old node_modules, __pycache__, orphaned git worktrees and bloated WSL2 disks.</p>
+        <span class="more">Clear node_modules →</span>
+      </a>
+      <div class="hud tile tile-full ai-strip">
+        <div>
+          <span class="cmd">sifty do</span>
+          <h3>Ask in plain words</h3>
+          <p>An optional assistant that runs on your PC through <a href="https://ollama.com" rel="noopener">Ollama</a>. It sees file names and sizes, never contents, and asks before it changes anything.</p>
         </div>
-        <div class="term-body" id="heroTerm">
-          <!-- Static transcript (replaced by the typed animation when JS runs) -->
-          <div><span class="c-p">PS C:\&gt;</span> sifty junk scan</div>
+        <div class="chat" aria-label="Example conversation">
+          <div class="you">&gt; what's eating my C drive?</div>
+          <div class="bot">Browser caches (1.2 GB) and temp files (537 MB) are the easy wins. Preview a clean of both?</div>
+          <div class="you">&gt; yes</div>
+        </div>
+      </div>
+    </div>
+    <p class="also">Also in the box: a read-only <code>sifty checkup</code>, startup and services manager, app updates with <code>sifty update</code>, duplicate finder, scheduled checks, and a full-screen app with <code>sifty tui</code>.</p>
+  </section>
+
+  <section id="demo" class="wrap section">
+    <div class="section-head">
+      <p class="eyebrow">Real output</p>
+      <h2 class="h-display">See it run</h2>
+      <p>Straight from a terminal, not a mockup.</p>
+    </div>
+    <div class="term">
+      <div class="tabs" role="tablist" aria-label="Command demos">
+        <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="clean">Clean</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="disk">Disk</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="safety">Undo</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="scripting">Scripting</button>
+      </div>
+      <div class="term-body" data-panel="clean">
+                    <div><span class="c-p">PS C:\&gt;</span> sifty junk scan</div>
           <pre class="t-out desktop-only">                                    <span class="c-d t-i">Junk scan</span>
 <span class="c-d">┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┓</span>
 <span class="c-d">┃</span> <span class="c-b">Category                          </span> <span class="c-d">┃</span> <span class="c-b">Key                 </span> <span class="c-d">┃</span> <span class="c-b"> Files</span> <span class="c-d">┃</span> <span class="c-b">    Size</span> <span class="c-d">┃</span>
@@ -133,60 +315,8 @@ Move 27,803 items (1.8 GB) to the Recycle Bin? [y/N]: y
           <div><span class="c-p">PS C:\&gt;</span> sifty undo</div>
           <pre class="t-out">Restore 27762 item(s) from the junk clean at 2026-06-12 14:21:45? [y/N]: y
 <span class="c-g">✓</span> Restored 27762 item(s).</pre>
-        </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Features -->
-  <section id="features" class="section reveal">
-    <h2>what it sifts</h2>
-    <div class="grid grid-3">
-      <article class="card">
-        <h3 class="card-cmd">$ sifty checkup</h3>
-        <p>One read-only scan across everything, without touching a single file.</p>
-      </article>
-      <article class="card">
-        <h3 class="card-cmd">$ sifty junk</h3>
-        <p>Clears temp files, browser caches, crash dumps and more than ten other categories.</p>
-      </article>
-      <article class="card">
-        <h3 class="card-cmd">$ sifty disk</h3>
-        <p>Shows how full each volume is, lists your biggest files and runs an NTFS-aware duplicate scan.</p>
-      </article>
-      <article class="card">
-        <h3 class="card-cmd">$ sifty apps</h3>
-        <p>Uninstalls through winget, then sweeps up whatever the uninstaller forgot.</p>
-      </article>
-      <article class="card">
-        <h3 class="card-cmd">$ sifty purge</h3>
-        <p>Reclaims space from node_modules, __pycache__, orphaned worktrees and WSL2 disks.</p>
-      </article>
-      <article class="card">
-        <h3 class="card-cmd">$ sifty startup</h3>
-        <p>Trims boot bloat and safe-to-disable services, and everything can be turned back on.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- Demo tabs -->
-  <section id="demo" class="section reveal">
-    <h2>see it run</h2>
-    <p class="section-sub">Real output, straight from the terminal.</p>
-
-    <div class="tabs" role="tablist" aria-label="Command demos">
-      <button class="tab is-active" role="tab" aria-selected="true" data-tab="disk">Disk</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="safety">Safety</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="scripting">Scripting</button>
-    </div>
-
-    <div class="term term-wide">
-      <div class="term-bar">
-        <span class="term-title">sifty @ PowerShell</span>
-        <span class="term-controls" aria-hidden="true"><i>&#x2500;</i><i>&#x25A2;</i><i>&#x2715;</i></span>
-      </div>
-
-      <div class="term-body" data-panel="disk">
+      <div class="term-body" data-panel="disk" hidden>
         <div><span class="c-p">PS C:\&gt;</span> sifty disk volumes</div>
         <pre class="t-out desktop-only">                         <span class="c-d t-i">Volumes</span>
 <span class="c-d">┏━━━━━━━┳━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┓</span>
@@ -207,7 +337,6 @@ Move 27,803 items (1.8 GB) to the Recycle Bin? [y/N]: y
 
 <span class="c-b">Reclaimable by de-duplicating: 6.4 GB</span></pre>
       </div>
-
       <div class="term-body" data-panel="safety" hidden>
         <div><span class="c-p">PS C:\&gt;</span> sifty junk clean --apply</div>
         <pre class="t-out">Found <span class="c-b">27,803</span> items totalling <span class="c-b">1.8 GB</span>.
@@ -221,7 +350,6 @@ Move 27,803 items (1.8 GB) to the Recycle Bin? [y/N]: y
 <span class="c-g">✓</span> Restored 27762 item(s).</pre>
         <p class="panel-note">Protected paths like <code>C:\Windows</code> are refused outright. There is no <code>--force</code> flag.</p>
       </div>
-
       <div class="term-body" data-panel="scripting" hidden>
         <div><span class="c-p">PS C:\&gt;</span> sifty junk scan | jq '[.[].size_bytes] | add'</div>
         <pre class="t-out">1940603039</pre>
@@ -239,41 +367,25 @@ Move 27,803 items (1.8 GB) to the Recycle Bin? [y/N]: y
     </div>
   </section>
 
-  <!-- Safety -->
-  <section id="safety" class="section reveal">
-    <h2>hard to misuse, on purpose</h2>
-    <p class="section-sub">Most cleaners ask for your trust. Sifty is built so it doesn't need much.</p>
-    <div class="grid grid-4">
-      <article class="card card-num">
-        <span class="num">01</span>
-        <h3>Dry-run by default</h3>
-        <p>Nothing changes without an explicit <code>--apply</code>, then a confirm.</p>
-      </article>
-      <article class="card card-num">
-        <span class="num">02</span>
-        <h3>Recycle Bin, always</h3>
-        <p>Permanent delete is not a code path, and <code>sifty undo</code> brings things back.</p>
-      </article>
-      <article class="card card-num">
-        <span class="num">03</span>
-        <h3>Protected paths</h3>
-        <p>Windows, Program Files and your profile root are refused outright. No override exists.</p>
-      </article>
-      <article class="card card-num">
-        <span class="num">04</span>
-        <h3>Audit log</h3>
-        <p>Every applied deletion is logged with a timestamp, so you always have receipts.</p>
-      </article>
+  <section id="safety" class="wrap section">
+    <div class="hud safety">
+      <div>
+        <p class="eyebrow">Safety</p>
+        <h2 class="h-display">Nothing falls further than the Recycle Bin.</h2>
+        <p>Most cleaners and debloat scripts change things and hope. Sifty writes down what it changes first, so every clean and every tweak can be taken back.</p>
+      </div>
+      <ol class="steps">
+        <li><b>01 preview</b><span>Every command shows what it would do. Nothing changes yet.</span></li>
+        <li><b>02 apply</b><span>Add <code>--apply</code> and confirm. Files go to the Recycle Bin, settings are snapshotted.</span></li>
+        <li><b>03 refuse</b><span><code>C:\Windows</code>, Program Files and your profile root are off limits, even with <code>--yes</code>.</span></li>
+        <li class="undo"><b>04 undo</b><span><code>sifty undo</code> and <code>sifty debloat undo</code> put things back exactly.</span></li>
+      </ol>
     </div>
-
-    <div class="code-proof">
-      <div class="code-proof-text">
+    <div class="hud code-proof">
+      <div>
         <h3>The only place Sifty can delete anything</h3>
-        <p>
-          Every removal funnels through this one function, and CI fails if a stray
-          <code>os.remove</code> sneaks in anywhere else. Don't take our word for it, it's nine lines.
-        </p>
-        <a class="btn btn-ghost" href="https://github.com/Vortrix5/sifty/blob/main/src/sifty/core/safety.py" rel="noopener">Read safety.py on GitHub</a>
+        <p>Every removal goes through this one function, and CI fails if a stray <code>os.remove</code> appears anywhere else. It's nine lines, so you can check.</p>
+        <a class="btn btn-ghost btn-small" href="https://github.com/Vortrix5/sifty/blob/main/src/sifty/core/safety.py" rel="noopener">Read safety.py on GitHub</a>
       </div>
       <pre class="code-block"><span class="c-mag">def</span> <span class="c-cy">trash</span>(path, allow_subtrees=(), extra_protected=(), *, dry_run=<span class="c-g">True</span>):
     <span class="c-d">"""Send path to the Recycle Bin after a safety check."""</span>
@@ -286,10 +398,32 @@ Move 27,803 items (1.8 GB) to the Recycle Bin? [y/N]: y
     </div>
   </section>
 
-  <!-- Compare -->
-  <section id="compare" class="section reveal">
-    <h2>how it compares</h2>
-    <p class="section-sub">An honest look at where Sifty fits next to the usual Windows cleanup tools.</p>
+  <section id="tui" class="wrap section">
+    <div class="section-head">
+      <p class="eyebrow">No terminal needed</p>
+      <h2 class="h-display">Prefer buttons? Open the app.</h2>
+      <p>Run <code>sifty tui</code> or just open the exe. Same engine, same previews and undo, with tabs and mouse support.</p>
+    </div>
+    <div class="tui-wrap">
+      <div class="term">
+        <div class="term-bar"><span class="term-title">sifty tui</span><span class="term-controls" aria-hidden="true"><i>&#x2500;</i><i>&#x25A2;</i><i>&#x2715;</i></span></div>
+        <img class="tui-gif" src="assets/demo.gif" alt="The Sifty full-screen app scanning junk and cleaning it" loading="lazy" decoding="async" width="938" height="688">
+      </div>
+      <ul class="tui-points">
+        <li>Screens for Home, Clean, Disk, Apps, Monitor, Reports and AI</li>
+        <li><kbd>Ctrl+P</kbd> command palette, <kbd>F2</kbd> to elevate, <kbd>Space</kbd> to select many</li>
+        <li>Checkup findings come with one-button fixes</li>
+        <li>Reports track the space you reclaimed, with undo built in</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="compare" class="wrap section">
+    <div class="section-head">
+      <p class="eyebrow">Compare</p>
+      <h2 class="h-display">An open-source CCleaner alternative</h2>
+      <p>An honest look at where Sifty fits next to the usual Windows cleanup tools.</p>
+    </div>
     <div class="table-wrap">
       <table class="cmp-table">
         <thead>
@@ -301,6 +435,7 @@ Move 27,803 items (1.8 GB) to the Recycle Bin? [y/N]: y
           <tr><td>Duplicate finder</td><td class="cmp-yes">&#10003;</td><td class="cmp-mid">paid</td><td class="cmp-no">&#10007;</td><td class="cmp-no">&#10007;</td><td class="cmp-no">&#10007;</td></tr>
           <tr><td>App uninstall + leftovers</td><td class="cmp-yes">&#10003;</td><td class="cmp-yes">&#10003;</td><td class="cmp-no">&#10007;</td><td class="cmp-yes">&#10003;</td><td class="cmp-no">&#10007;</td></tr>
           <tr><td>App updates</td><td class="cmp-yes">&#10003;</td><td class="cmp-mid">paid</td><td class="cmp-no">&#10007;</td><td class="cmp-no">&#10007;</td><td class="cmp-no">&#10007;</td></tr>
+          <tr><td>Debloat with exact undo</td><td class="cmp-yes">&#10003;</td><td class="cmp-mid">~</td><td class="cmp-no">&#10007;</td><td class="cmp-no">&#10007;</td><td class="cmp-no">&#10007;</td></tr>
           <tr><td>Startup manager</td><td class="cmp-yes">&#10003;</td><td class="cmp-yes">&#10003;</td><td class="cmp-no">&#10007;</td><td class="cmp-yes">&#10003;</td><td class="cmp-no">&#10007;</td></tr>
           <tr><td>Dev cleanup (node_modules, WSL2)</td><td class="cmp-yes">&#10003;</td><td class="cmp-no">&#10007;</td><td class="cmp-no">&#10007;</td><td class="cmp-no">&#10007;</td><td class="cmp-no">&#10007;</td></tr>
           <tr><td>Local AI assistant</td><td class="cmp-yes">&#10003;</td><td class="cmp-no">&#10007;</td><td class="cmp-no">&#10007;</td><td class="cmp-no">&#10007;</td><td class="cmp-no">&#10007;</td></tr>
@@ -320,74 +455,68 @@ Move 27,803 items (1.8 GB) to the Recycle Bin? [y/N]: y
     </p>
   </section>
 
-  <!-- TUI -->
-  <section id="tui" class="section reveal">
-    <h2>prefer buttons? sifty tui</h2>
-    <p class="section-sub">The same engine, full screen.</p>
-    <div class="tui-wrap">
-      <div class="term">
-        <div class="term-bar">
-          <span class="term-title">sifty tui</span>
-          <span class="term-controls" aria-hidden="true"><i>&#x2500;</i><i>&#x25A2;</i><i>&#x2715;</i></span>
-        </div>
-        <img class="tui-gif" src="assets/demo.gif" alt="The Sifty TUI scanning junk and cleaning it from a full-screen terminal app" loading="lazy" width="938" height="688">
-      </div>
-      <ul class="tui-points">
-        <li>Seven screens: Home, Clean, Disk, Apps, Monitor, Reports, AI</li>
-        <li><kbd>Ctrl+P</kbd> palette, <kbd>F2</kbd> to elevate, <kbd>Space</kbd> to bulk-select</li>
-        <li>Checkup findings come with one-button fixes</li>
-        <li>The Reports screen tracks reclaimed space and includes undo</li>
-      </ul>
+  <section id="install" class="wrap section">
+    <div class="section-head">
+      <p class="eyebrow">Install</p>
+      <h2 class="h-display">Get Sifty on Windows</h2>
+      <p>Pick whichever you already use. On first run, try <code>sifty doctor</code> and then <code>sifty checkup</code>. Both are read-only.</p>
     </div>
-  </section>
-
-  <!-- AI -->
-  <section id="ai" class="section reveal">
-    <h2>ai that can look, not touch</h2>
-    <p class="section-sub">Entirely optional, and deliberately limited in what it can see and do.</p>
-    <div class="ai-row">
-      <div>
-        <h3>Runs on your machine</h3>
-        <p>Talks to <a href="https://ollama.com" rel="noopener">Ollama</a> over local HTTP, so nothing ever leaves your computer.</p>
-      </div>
-      <div>
-        <h3>Sees metadata only</h3>
-        <p>It gets names, sizes and paths, never the contents of your files.</p>
-      </div>
-      <div>
-        <h3>Can't delete anything</h3>
-        <p>It can suggest a cleanup, but you decide whether to run or skip it.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Install -->
-  <section id="install" class="section reveal">
-    <h2>get sifty</h2>
-    <div class="grid grid-2 install-grid">
-      <article class="card install-card">
-        <h3>pipx <span class="badge">recommended</span></h3>
-        <div class="cmd-line"><code>pipx install sifty</code><button class="copy-btn" data-copy="pipx install sifty" aria-label="Copy pipx command">copy</button></div>
+    <div class="install-grid">
+      <article class="hud install-card">
+        <h3>Standalone exe <span class="badge">easiest</span></h3>
+        <div class="cmd-line"><a class="btn btn-primary btn-small" href="https://github.com/Vortrix5/sifty/releases/latest" rel="noopener">Download sifty.exe</a></div>
+        <p>A single file from the latest release. No Python needed.</p>
+      </article>
+      <article class="hud install-card">
+        <h3>winget</h3>
+        <div class="cmd-line"><code>winget install Vortrix5.Sifty</code><button class="copy-btn" type="button" data-copy="winget install Vortrix5.Sifty" aria-label="Copy the winget command">copy</button></div>
+        <p>Built into Windows 10 and 11.</p>
+      </article>
+      <article class="hud install-card">
+        <h3>pipx</h3>
+        <div class="cmd-line"><code>pipx install sifty</code><button class="copy-btn" type="button" data-copy="pipx install sifty" aria-label="Copy the pipx command">copy</button></div>
         <p>Isolated, and easy to update later with <code>sifty selfupdate</code>.</p>
       </article>
-      <article class="card install-card">
-        <h3>Standalone exe</h3>
-        <div class="cmd-line"><a class="btn btn-primary btn-small" href="https://github.com/Vortrix5/sifty/releases/latest" rel="noopener">Download sifty.exe</a></div>
-        <p>A single file from the latest release, no Python needed.</p>
-      </article>
-      <article class="card install-card">
+      <article class="hud install-card">
         <h3>Scoop</h3>
-        <div class="cmd-line"><code>scoop bucket add sifty https://github.com/Vortrix5/scoop-bucket</code><button class="copy-btn" data-copy="scoop bucket add sifty https://github.com/Vortrix5/scoop-bucket; scoop install sifty" aria-label="Copy scoop commands">copy</button></div>
+        <div class="cmd-line"><code>scoop bucket add sifty https://github.com/Vortrix5/scoop-bucket</code><button class="copy-btn" type="button" data-copy="scoop bucket add sifty https://github.com/Vortrix5/scoop-bucket; scoop install sifty" aria-label="Copy the scoop commands">copy</button></div>
         <div class="cmd-line"><code>scoop install sifty</code></div>
         <p>The copy button grabs both lines.</p>
       </article>
-      <article class="card install-card">
-        <h3>winget</h3>
-        <div class="cmd-line"><code>winget install Vortrix5.Sifty</code><button class="copy-btn" data-copy="winget install Vortrix5.Sifty" aria-label="Copy winget command">copy</button></div>
-      </article>
     </div>
-    <p class="section-foot">On first run, try <code>sifty doctor</code> and then <code>sifty checkup</code>. Both are read-only.</p>
-    <p class="section-foot">Free Windows code signing provided by <a href="https://about.signpath.io/" rel="noopener">SignPath.io</a>, certificate by <a href="https://signpath.org/" rel="noopener">SignPath Foundation</a>.</p>
+  </section>
+
+  <section id="faq" class="wrap section">
+    <div class="faq-grid">
+      <div class="faq">
+        <h2 class="h-display">Questions</h2>
+        <details><summary>Is Sifty safe to use?</summary><p>Yes. Every command previews its changes first, files only ever go to the Recycle Bin, Windows and Program Files are refused, and cleans and debloat tweaks can be undone with one command.</p></details>
+        <details><summary>Is Sifty free?</summary><p>Completely. It is open source under the MIT license, with no ads, no account, no upsell and no telemetry.</p></details>
+        <details><summary>Is Sifty a good CCleaner alternative?</summary><p>It covers the same junk cleaning and uninstalling, adds Windows 11 debloat, a duplicate finder and developer cleanups, and is open source with nothing sent home.</p></details>
+        <details><summary>Can I debloat Windows 11 without breaking it?</summary><p>Sifty saves every registry value before it changes it and keeps a record of removed apps, so sifty debloat undo restores the exact previous state. It also skips anything that needs admin rights unless you elevate.</p></details>
+        <details><summary>Do I need to use the terminal?</summary><p>No. Download the exe and open it, or run sifty tui, to get a full-screen app with tabs and mouse support.</p></details>
+        <details><summary>Does the AI assistant upload my files?</summary><p>No. It is optional, runs locally through Ollama, only sees file names and sizes, and asks before it changes anything.</p></details>
+        <details><summary>Which Windows versions does it support?</summary><p>Windows 10 and Windows 11.</p></details>
+      </div>
+      <div>
+        <h2 class="h-display">Guides</h2>
+        <ul class="guide-links">
+          <li><a href="guides/debloat-windows-11-safely.html">Debloat Windows 11 safely (and undo it)</a></li>
+          <li><a href="guides/what-to-delete-c-drive.html">What is safe to delete on your C: drive</a></li>
+          <li><a href="guides/windows-temp-files-safe-to-delete.html">Are Windows temp files safe to delete?</a></li>
+          <li><a href="guides/find-duplicate-files-windows.html">Find duplicate files on Windows</a></li>
+          <li><a href="guides/delete-node-modules-windows.html">Delete every node_modules on Windows</a></li>
+          <li><a href="guides/shrink-wsl2-vhdx.html">Shrink a bloated WSL2 disk</a></li>
+        </ul>
+        <p class="section-foot"><a href="guides/">All guides →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap finale">
+    <h2 class="h-display">Sift it.</h2>
+    <a class="btn btn-primary btn-lg" href="https://github.com/Vortrix5/sifty/releases/latest" rel="noopener">Download Sifty, free</a>
+    <p>Windows 10 &amp; 11 · MIT · exe, winget, scoop, pip</p>
   </section>
 
 </main>
@@ -395,7 +524,7 @@ Move 27,803 items (1.8 GB) to the Recycle Bin? [y/N]: y
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <img src="assets/logo.png" alt="" width="22" height="22">
+      <img src="assets/logo.svg" alt="" width="22" height="22">
       <span>© 2026 Amine Zouaoui. MIT licensed.</span>
     </div>
     <nav class="footer-links" aria-label="Project links">
@@ -407,57 +536,10 @@ Move 27,803 items (1.8 GB) to the Recycle Bin? [y/N]: y
       <a href="https://github.com/Vortrix5/sifty/blob/main/SECURITY.md" rel="noopener">Security</a>
       <a href="https://github.com/Vortrix5/sifty/blob/main/docs/ARCHITECTURE.md" rel="noopener">Architecture</a>
     </nav>
+    <p class="footer-note">Free Windows code signing provided by <a href="https://about.signpath.io/" rel="noopener">SignPath.io</a>, certificate by <a href="https://signpath.org/" rel="noopener">SignPath Foundation</a>.</p>
   </div>
 </footer>
 
-<!-- Animation script for the hero terminal -->
-<template id="heroScript">
-  <div data-kind="cmd">sifty junk scan</div>
-  <div data-kind="out"><pre class="t-out desktop-only">                                    <span class="c-d t-i">Junk scan</span>
-<span class="c-d">┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┓</span>
-<span class="c-d">┃</span> <span class="c-b">Category                          </span> <span class="c-d">┃</span> <span class="c-b">Key                 </span> <span class="c-d">┃</span> <span class="c-b"> Files</span> <span class="c-d">┃</span> <span class="c-b">    Size</span> <span class="c-d">┃</span>
-<span class="c-d">┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━┩</span>
-<span class="c-d">│</span> User temp files                    <span class="c-d">│ user-temp            │</span> 12,136 <span class="c-d">│</span> 537.0 MB <span class="c-d">│</span>
-<span class="c-d">│</span> Windows temp files <span class="c-y">(admin)</span>         <span class="c-d">│ windows-temp         │</span>      0 <span class="c-d">│</span>      0 B <span class="c-d">│</span>
-<span class="c-d">│</span> Thumbnail &amp; icon cache             <span class="c-d">│ thumbnail-cache      │</span>     30 <span class="c-d">│</span>  13.1 MB <span class="c-d">│</span>
-<span class="c-d">│</span> Browser caches                     <span class="c-d">│ browser-cache        │</span> 15,366 <span class="c-d">│</span>   1.2 GB <span class="c-d">│</span>
-<span class="c-d">│</span> Windows Update cache <span class="c-y">(admin)</span>       <span class="c-d">│ windows-update-cache │</span>      0 <span class="c-d">│</span>      0 B <span class="c-d">│</span>
-<span class="c-d">│</span> WinGet download cache              <span class="c-d">│ winget-cache         │</span>     72 <span class="c-d">│</span> 189.2 KB <span class="c-d">│</span>
-<span class="c-d">│</span> Archived event logs <span class="c-y">(admin)</span>        <span class="c-d">│ event-log-archives   │</span>      0 <span class="c-d">│</span>      0 B <span class="c-d">│</span>
-<span class="c-d">│</span> Defender detection history <span class="c-y">(admin)</span> <span class="c-d">│ defender-history     │</span>      0 <span class="c-d">│</span>      0 B <span class="c-d">│</span>
-<span class="c-d">│</span> OneDrive sync logs                 <span class="c-d">│ onedrive-logs        │</span>    199 <span class="c-d">│</span>  83.1 MB <span class="c-d">│</span>
-<span class="c-d">│</span> App crash dumps                    <span class="c-d">│ crash-dumps          │</span>      0 <span class="c-d">│</span>      0 B <span class="c-d">│</span>
-<span class="c-d">│</span> System crash reports <span class="c-y">(admin)</span>       <span class="c-d">│ system-crash-reports │</span>      0 <span class="c-d">│</span>      0 B <span class="c-d">│</span>
-<span class="c-d">├────────────────────────────────────┼──────────────────────┼────────┼──────────┤</span>
-<span class="c-d">│</span> <span class="c-b">Total reclaimable                 </span> <span class="c-d">│                      │</span>        <span class="c-d">│</span> <span class="c-b">  1.8 GB</span> <span class="c-d">│</span>
-<span class="c-d">└────────────────────────────────────┴──────────────────────┴────────┴──────────┘</span>
-
-Run <span class="c-cy">sifty junk clean</span> to preview removal (dry-run by default).</pre><pre class="t-out mobile-only">           <span class="c-d t-i">Junk scan</span>
-<span class="c-d">┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┓</span>
-<span class="c-d">┃</span> <span class="c-b">Category         </span> <span class="c-d">┃</span> <span class="c-b">    Size</span> <span class="c-d">┃</span>
-<span class="c-d">┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━┩</span>
-<span class="c-d">│</span> User temp files   <span class="c-d">│</span> 537.0 MB <span class="c-d">│</span>
-<span class="c-d">│</span> Thumbnail cache   <span class="c-d">│</span>  13.1 MB <span class="c-d">│</span>
-<span class="c-d">│</span> Browser caches    <span class="c-d">│</span>   1.2 GB <span class="c-d">│</span>
-<span class="c-d">│</span> WinGet cache      <span class="c-d">│</span> 189.2 KB <span class="c-d">│</span>
-<span class="c-d">│</span> OneDrive logs     <span class="c-d">│</span>  83.1 MB <span class="c-d">│</span>
-<span class="c-d">├───────────────────┼──────────┤</span>
-<span class="c-d">│</span> <span class="c-b">Total reclaimable</span> <span class="c-d">│</span> <span class="c-b">  1.8 GB</span> <span class="c-d">│</span>
-<span class="c-d">└───────────────────┴──────────┘</span>
-
-Run <span class="c-cy">sifty junk clean</span> to preview removal.</pre></div>
-  <div data-kind="pause" data-ms="1400"></div>
-  <div data-kind="cmd">sifty junk clean --apply</div>
-  <div data-kind="out"><pre class="t-out">Found <span class="c-b">27,803</span> items totalling <span class="c-b">1.8 GB</span>.</pre></div>
-  <div data-kind="ask">Move 27,803 items (1.8 GB) to the Recycle Bin? [y/N]: </div>
-  <div data-kind="out"><pre class="t-out"><span class="c-g">✓</span> Sent 27,803 items (1.8 GB) to the Recycle Bin.
-<span class="c-y">!</span> 41 item(s) skipped (in use or protected).</pre></div>
-  <div data-kind="pause" data-ms="1600"></div>
-  <div data-kind="cmd">sifty undo</div>
-  <div data-kind="ask">Restore 27762 item(s) from the junk clean at 2026-06-12 14:21:45? [y/N]: </div>
-  <div data-kind="out"><pre class="t-out"><span class="c-g">✓</span> Restored 27762 item(s).</pre></div>
-</template>
-
-<script src="app.js"></script>
+<script src="app.js" defer></script>
 </body>
 </html>

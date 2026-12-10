@@ -82,6 +82,10 @@ DEFAULTS: dict[str, Any] = {
         # CPU % at which the monitor highlights a process in red.
         "cpu_alert_threshold_percent": 85,
     },
+    "tui": {
+        # Theme for `sifty tui`. Changing it from the command palette saves it here.
+        "theme": "sifty",
+    },
 }
 
 

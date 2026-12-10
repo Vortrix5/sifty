@@ -15,6 +15,7 @@ from textual.theme import Theme
 from textual.widgets import Footer, Header, Label, ListItem, ListView
 from textual.worker import Worker, WorkerState
 
+from ..infra.config import load_config, read_user_config, save_user_config
 from ..windows.admin import is_admin, relaunch_as_admin
 from .commands import SiftyCommands
 from .views import VIEWS
@@ -54,6 +55,26 @@ SECTIONS: list[tuple[str, str]] = [
 ]
 
 
+def _saved_theme(available: dict[str, Theme]) -> str:
+    """The theme saved in config.toml, or Sifty's own if it is missing or unknown."""
+    try:
+        name = load_config().section("tui").get("theme", SIFTY_THEME.name)
+    except Exception:  # a broken config.toml must not stop the TUI from starting
+        logger.exception("could not read the saved TUI theme")
+        return SIFTY_THEME.name
+    return name if name in available else SIFTY_THEME.name
+
+
+def _save_theme(name: str) -> None:
+    """Write the theme to config.toml, keeping the user's other overrides."""
+    try:
+        data = read_user_config()
+        data.setdefault("tui", {})["theme"] = name
+        save_user_config(data)
+    except Exception:
+        logger.exception("could not save the TUI theme")
+
+
 class SiftyApp(App):
     """The top-level Sifty terminal application."""
 
@@ -70,6 +91,8 @@ class SiftyApp(App):
         super().__init__()
         # Tests set this False to mount views without firing the slow workers.
         self.start_workers = start_workers
+        # Only persist theme changes the user makes, not the ones made on startup.
+        self._persist_theme = False
 
     def compose(self) -> ComposeResult:
         yield Header(show_clock=True)
@@ -83,11 +106,17 @@ class SiftyApp(App):
 
     async def on_mount(self) -> None:
         self.register_theme(SIFTY_THEME)
-        self.theme = "sifty"
+        self.theme = _saved_theme(self.available_themes)
+        self._persist_theme = True
         self.sub_title = (
             "Administrator" if is_admin() else "standard user · F2 to elevate"
         )
         await self.show("home")
+
+    def watch_theme(self, theme: str) -> None:
+        """Remember a theme picked from the command palette for the next launch."""
+        if self._persist_theme and theme != load_config().section("tui").get("theme"):
+            _save_theme(theme)
 
     def action_elevate(self) -> None:
         """Relaunch Sifty with administrator rights (UAC), or report status."""

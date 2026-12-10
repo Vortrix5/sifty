@@ -20,6 +20,7 @@ from .commands import (
     apps,
     cleanup,
     config_cmd,
+    debloat,
     disk,
     do,
     junk,
@@ -49,6 +50,7 @@ app.add_typer(cleanup.app, name="cleanup")
 app.add_typer(apps.app, name="apps")
 app.add_typer(startup.app, name="startup")
 app.add_typer(services.app, name="services")
+app.add_typer(debloat.app, name="debloat")
 app.add_typer(profile.app, name="profile")
 app.add_typer(schedule.app, name="schedule")
 app.add_typer(updates.app, name="update")

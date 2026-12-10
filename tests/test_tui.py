@@ -177,6 +177,19 @@ async def test_navigation_mounts_each_view():
             assert pilot.app.query_one(view_cls)
 
 
+async def test_show_moves_the_sidebar_highlight():
+    keys = [k for k, _label in SECTIONS]
+    async with _make_app().run_test() as pilot:
+        sidebar = pilot.app.query_one("#sidebar")
+        # A deep link (as the command palette sends) highlights its group.
+        await pilot.app.show("debloat")
+        await pilot.pause()
+        assert sidebar.index == keys.index("apps")
+        await pilot.app.show("junk")
+        await pilot.pause()
+        assert sidebar.index == keys.index("clean")
+
+
 async def test_clean_group_lazily_mounts_only_active_tab():
     async with _make_app().run_test() as pilot:
         await pilot.app.show("clean")

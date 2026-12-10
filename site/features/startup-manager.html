@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Windows startup manager that can turn programs back on | Sifty</title>
+  <meta name="description" content="List every program that runs at startup from the registry and the Startup folder, and disable the ones you do not need. Disabled items are backed up, so turning them back on is one command.">
+  <link rel="canonical" href="https://sifty.tech/features/startup-manager.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="alternate icon" type="image/png" href="../assets/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Windows startup manager that can turn programs back on">
+  <meta property="og:description" content="List every program that runs at startup from the registry and the Startup folder, and disable the ones you do not need. Disabled items are backed up, so turning them back on is one command.">
+  <meta property="og:url" content="https://sifty.tech/features/startup-manager.html">
+  <meta property="og:image" content="https://sifty.tech/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sifty",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "List every program that runs at startup from the registry and the Startup folder, and disable the ones you do not need. Disabled items are backed up, so turning them back on is one command.",
+  "url": "https://sifty.tech/features/startup-manager.html",
+  "downloadUrl": "https://github.com/Vortrix5/sifty/releases/latest"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I stop programs from opening at startup?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run sifty startup list, then sifty startup disable with the entry's name. It stops running at your next login."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I turn a startup program back on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Sifty backs up the entry when you disable it, and sifty startup enable restores it exactly."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://sifty.tech/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Features",
+      "item": "https://sifty.tech/features/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Startup manager",
+      "item": "https://sifty.tech/features/startup-manager.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="nav-brand" href="../">
+    <img src="../assets/logo.svg" alt="Sifty logo" width="28" height="28">
+    <span>sifty</span>
+  </a>
+  <nav class="nav-links" aria-label="Site sections">
+    <a href="./">Features</a>
+    <a href="../#safety">Safety</a>
+    <a href="../#install">Install</a>
+    <a href="../guides/">Guides</a>
+  </nav>
+  <a class="nav-gh" href="https://github.com/Vortrix5/sifty" rel="noopener" aria-label="Sifty on GitHub">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    <span>GitHub</span>
+  </a>
+</header>
+
+<main class="doc">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../">Home</a><span class="sep">/</span><a href="./">Features</a><span class="sep">/</span><span>Startup manager</span>
+  </nav>
+
+  <p class="eyebrow">Startup manager</p>
+  <h1 class="doc-title">Choose what starts with Windows</h1>
+  <p class="doc-lede">A slow login is often a dozen updaters and tray apps all starting at once. Sifty shows every startup entry and lets you switch them off without deleting anything.</p>
+  <p class="doc-meta">Free and open source. Windows 10 and 11.</p>
+
+  <div class="prose">
+
+<h2>See it, switch it, switch it back</h2>
+<pre class="code-block"><span class="c-p">PS C:\&gt;</span> sifty startup list
+<span class="c-p">PS C:\&gt;</span> sifty startup disable &quot;SomeUpdater&quot;
+<span class="c-p">PS C:\&gt;</span> sifty startup enable &quot;SomeUpdater&quot;</pre>
+<p>Sifty reads both places programs register themselves: the Run keys in the registry and the
+Startup folders. Disabling moves a Run value into a backup key that Sifty owns, or moves a
+shortcut into a backup folder. Nothing is deleted, so <code>enable</code> puts it back exactly.</p>
+<p>Entries registered for all users (the machine-wide Run key) need an elevated window to change.</p>
+
+<h2>Services too</h2>
+<p><code>sifty services</code> toggles a short, vetted list of optional Windows services, such as
+ones for hardware you do not have. Like everything else it previews first.</p>
+
+    <h2>Questions</h2>
+    <h3>How do I stop programs from opening at startup?</h3>
+    <p>Run sifty startup list, then sifty startup disable with the entry&#x27;s name. It stops running at your next login.</p>
+    <h3>Can I turn a startup program back on?</h3>
+    <p>Yes. Sifty backs up the entry when you disable it, and sifty startup enable restores it exactly.</p>
+  </div>
+
+  <section class="cta">
+    <h2>Try it on your PC</h2>
+    <p>Free and open source. Everything runs as a preview first.</p>
+    <div class="install-pill">
+      <code>winget install Vortrix5.Sifty</code>
+      <button class="copy-btn" data-copy="winget install Vortrix5.Sifty" aria-label="Copy install command">copy</button>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://github.com/Vortrix5/sifty/releases/latest" rel="noopener">Download sifty.exe</a>
+      <a class="btn btn-ghost" href="https://github.com/Vortrix5/sifty" rel="noopener">Star on GitHub</a>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>Related</h2>
+    <ul class="related-list">
+      <li><a href="../guides/debloat-windows-11-safely.html">How to debloat Windows 11 safely<span class="r-desc">Guide</span></a></li>
+      <li><a href="windows-junk-cleaner.html">Junk file cleaner<span class="r-desc">A junk file cleaner you can undo</span></a></li>
+      <li><a href="windows-debloater.html">Windows debloater<span class="r-desc">Debloat Windows 11, then undo any of it</span></a></li>
+      <li><a href="disk-space-analyzer.html">Disk space analyzer<span class="r-desc">Find out what is filling your drive</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="../assets/logo.svg" alt="" width="22" height="22">
+      <span>© 2026 Amine Zouaoui. MIT licensed.</span>
+    </div>
+    <nav class="footer-links" aria-label="Project links">
+      <a href="../">Home</a>
+      <a href="./">Features</a>
+      <a href="../guides/">Guides</a>
+      <a href="https://github.com/Vortrix5/sifty" rel="noopener">GitHub</a>
+      <a href="https://pypi.org/project/sifty/" rel="noopener">PyPI</a>
+      <a href="https://github.com/Vortrix5/sifty/blob/main/SECURITY.md" rel="noopener">Security</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../app.js"></script>
+</body>
+</html>

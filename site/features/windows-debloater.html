@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows 11 debloater with an exact undo for every change | Sifty</title>
+  <meta name="description" content="Turn off Windows ads, tracking, Copilot, Recall and Bing in Start, and remove up to 24 preinstalled apps. Sifty records every old value so each change can be put back exactly.">
+  <link rel="canonical" href="https://sifty.tech/features/windows-debloater.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="alternate icon" type="image/png" href="../assets/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Windows 11 debloater with an exact undo for every change">
+  <meta property="og:description" content="Turn off Windows ads, tracking, Copilot, Recall and Bing in Start, and remove up to 24 preinstalled apps. Sifty records every old value so each change can be put back exactly.">
+  <meta property="og:url" content="https://sifty.tech/features/windows-debloater.html">
+  <meta property="og:image" content="https://sifty.tech/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sifty",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Turn off Windows ads, tracking, Copilot, Recall and Bing in Start, and remove up to 24 preinstalled apps. Sifty records every old value so each change can be put back exactly.",
+  "url": "https://sifty.tech/features/windows-debloater.html",
+  "downloadUrl": "https://github.com/Vortrix5/sifty/releases/latest"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is debloating Windows 11 safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is when you stick to settings Microsoft itself exposes and keep a record of the old values. Sifty does both, and never removes the Store, App Installer or system components."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I undo a debloat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run sifty debloat undo. It restores every value a run changed to exactly what it was before, and reinstalls removed apps from the Microsoft Store."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it block Windows Update?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Sifty has no tweak that touches Windows Update."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need admin rights?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most tweaks are per-user. A few machine-wide policies (activity history, diagnostic data, Widgets) need an elevated window: sifty --admin debloat."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://sifty.tech/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Features",
+      "item": "https://sifty.tech/features/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Windows debloater",
+      "item": "https://sifty.tech/features/windows-debloater.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="nav-brand" href="../">
+    <img src="../assets/logo.svg" alt="Sifty logo" width="28" height="28">
+    <span>sifty</span>
+  </a>
+  <nav class="nav-links" aria-label="Site sections">
+    <a href="./">Features</a>
+    <a href="../#safety">Safety</a>
+    <a href="../#install">Install</a>
+    <a href="../guides/">Guides</a>
+  </nav>
+  <a class="nav-gh" href="https://github.com/Vortrix5/sifty" rel="noopener" aria-label="Sifty on GitHub">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    <span>GitHub</span>
+  </a>
+</header>
+
+<main class="doc">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../">Home</a><span class="sep">/</span><a href="./">Features</a><span class="sep">/</span><span>Windows debloater</span>
+  </nav>
+
+  <p class="eyebrow">Windows debloater</p>
+  <h1 class="doc-title">Debloat Windows 11, then undo any of it</h1>
+  <p class="doc-lede">Most debloat scripts flip dozens of registry values and keep no record. Sifty has 22 documented tweaks and a list of 24 removable apps, previews every change, and saves what was there before so <code>sifty debloat undo</code> can put it back.</p>
+  <p class="doc-meta">Free and open source. Windows 10 and 11.</p>
+
+  <div class="prose">
+
+<h2>What you can turn off</h2>
+<ul><li><strong>Ads (8 tweaks)</strong>: Start menu suggestions and recommendations, lock screen tips, sponsored apps that install themselves, the "finish setting up" screen, File Explorer promotions, suggestions in Settings</li><li><strong>Privacy (7)</strong>: the advertising ID, tailored experiences, feedback prompts, inking and typing data, activity history, diagnostic data level and telemetry services</li><li><strong>AI and web extras (3)</strong>: web results in Start search, the Copilot button and Recall snapshots</li><li><strong>Interface (4)</strong>: show file extensions and hidden files, the classic right-click menu, Widgets</li></ul>
+<p>Each tweak has a risk level and a plain explanation. <code>sifty debloat show recall</code>
+tells you what it changes and what you give up before you decide.</p>
+
+<h2>Presets, or pick your own</h2>
+<pre class="code-block"><span class="c-d"># what is applied on this PC right now</span>
+<span class="c-p">PS C:\&gt;</span> sifty debloat list
+<span class="c-d"># preview the recommended set (17 tweaks)</span>
+<span class="c-p">PS C:\&gt;</span> sifty debloat apply --preset recommended
+<span class="c-d"># apply it, with a restore point for extra safety</span>
+<span class="c-p">PS C:\&gt;</span> sifty debloat apply --preset recommended --apply --restore-point
+<span class="c-d"># put everything back exactly</span>
+<span class="c-p">PS C:\&gt;</span> sifty debloat undo</pre>
+<p>There are three presets: <code>privacy</code> (6 tweaks), <code>no-ads</code> (8) and
+<code>recommended</code> (17). You can also name tweaks one by one.</p>
+
+<h2>Removing preinstalled apps</h2>
+<p><code>sifty debloat apps</code> removes apps like Clipchamp, Solitaire, Microsoft News,
+the old Teams, Copilot and Xbox for your user account. Only apps on Sifty's list can be removed.
+The Microsoft Store, App Installer and shared runtimes are never touched. Undo reinstalls a
+removed app from the Store with winget.</p>
+
+    <h2>Questions</h2>
+    <h3>Is debloating Windows 11 safe?</h3>
+    <p>It is when you stick to settings Microsoft itself exposes and keep a record of the old values. Sifty does both, and never removes the Store, App Installer or system components.</p>
+    <h3>How do I undo a debloat?</h3>
+    <p>Run sifty debloat undo. It restores every value a run changed to exactly what it was before, and reinstalls removed apps from the Microsoft Store.</p>
+    <h3>Does it block Windows Update?</h3>
+    <p>No. Sifty has no tweak that touches Windows Update.</p>
+    <h3>Do I need admin rights?</h3>
+    <p>Most tweaks are per-user. A few machine-wide policies (activity history, diagnostic data, Widgets) need an elevated window: sifty --admin debloat.</p>
+  </div>
+
+  <section class="cta">
+    <h2>Try it on your PC</h2>
+    <p>Free and open source. Everything runs as a preview first.</p>
+    <div class="install-pill">
+      <code>winget install Vortrix5.Sifty</code>
+      <button class="copy-btn" data-copy="winget install Vortrix5.Sifty" aria-label="Copy install command">copy</button>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://github.com/Vortrix5/sifty/releases/latest" rel="noopener">Download sifty.exe</a>
+      <a class="btn btn-ghost" href="https://github.com/Vortrix5/sifty" rel="noopener">Star on GitHub</a>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>Related</h2>
+    <ul class="related-list">
+      <li><a href="../guides/debloat-windows-11-safely.html">How to debloat Windows 11 safely<span class="r-desc">Guide</span></a></li>
+      <li><a href="../guides/remove-leftover-files-after-uninstall.html">Remove leftover files after uninstall<span class="r-desc">Guide</span></a></li>
+      <li><a href="windows-junk-cleaner.html">Junk file cleaner<span class="r-desc">A junk file cleaner you can undo</span></a></li>
+      <li><a href="disk-space-analyzer.html">Disk space analyzer<span class="r-desc">Find out what is filling your drive</span></a></li>
+      <li><a href="app-uninstaller.html">App uninstaller<span class="r-desc">Uninstall apps and the mess they leave</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="../assets/logo.svg" alt="" width="22" height="22">
+      <span>© 2026 Amine Zouaoui. MIT licensed.</span>
+    </div>
+    <nav class="footer-links" aria-label="Project links">
+      <a href="../">Home</a>
+      <a href="./">Features</a>
+      <a href="../guides/">Guides</a>
+      <a href="https://github.com/Vortrix5/sifty" rel="noopener">GitHub</a>
+      <a href="https://pypi.org/project/sifty/" rel="noopener">PyPI</a>
+      <a href="https://github.com/Vortrix5/sifty/blob/main/SECURITY.md" rel="noopener">Security</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../app.js"></script>
+</body>
+</html>

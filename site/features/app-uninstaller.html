@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows app uninstaller that also finds the leftover files | Sifty</title>
+  <meta name="description" content="Uninstall Windows apps through winget, then find the AppData, ProgramData and Start Menu leftovers the uninstaller missed. Plus orphaned AppData folders and broken uninstall entries.">
+  <link rel="canonical" href="https://sifty.tech/features/app-uninstaller.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="alternate icon" type="image/png" href="../assets/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Windows app uninstaller that also finds the leftover files">
+  <meta property="og:description" content="Uninstall Windows apps through winget, then find the AppData, ProgramData and Start Menu leftovers the uninstaller missed. Plus orphaned AppData folders and broken uninstall entries.">
+  <meta property="og:url" content="https://sifty.tech/features/app-uninstaller.html">
+  <meta property="og:image" content="https://sifty.tech/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sifty",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Uninstall Windows apps through winget, then find the AppData, ProgramData and Start Menu leftovers the uninstaller missed. Plus orphaned AppData folders and broken uninstall entries.",
+  "url": "https://sifty.tech/features/app-uninstaller.html",
+  "downloadUrl": "https://github.com/Vortrix5/sifty/releases/latest"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I remove leftover files after uninstalling a program?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run sifty apps leftovers with the app's name (and publisher if you know it). It checks AppData, ProgramData and the Start Menu and moves matches to the Recycle Bin when you add --apply."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Sifty use winget to uninstall?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "winget runs each app's own uninstaller, the same one Windows Settings uses, so nothing is ripped out half-way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will it remove apps I did not choose?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Sifty only uninstalls the app you name, and shows a preview first."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://sifty.tech/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Features",
+      "item": "https://sifty.tech/features/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "App uninstaller",
+      "item": "https://sifty.tech/features/app-uninstaller.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="nav-brand" href="../">
+    <img src="../assets/logo.svg" alt="Sifty logo" width="28" height="28">
+    <span>sifty</span>
+  </a>
+  <nav class="nav-links" aria-label="Site sections">
+    <a href="./">Features</a>
+    <a href="../#safety">Safety</a>
+    <a href="../#install">Install</a>
+    <a href="../guides/">Guides</a>
+  </nav>
+  <a class="nav-gh" href="https://github.com/Vortrix5/sifty" rel="noopener" aria-label="Sifty on GitHub">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    <span>GitHub</span>
+  </a>
+</header>
+
+<main class="doc">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../">Home</a><span class="sep">/</span><a href="./">Features</a><span class="sep">/</span><span>App uninstaller</span>
+  </nav>
+
+  <p class="eyebrow">App uninstaller</p>
+  <h1 class="doc-title">Uninstall apps and the mess they leave</h1>
+  <p class="doc-lede">Uninstallers rarely clean up after themselves. Settings, caches and shortcuts stay behind in AppData and ProgramData for years. Sifty removes the app, then goes looking for what it left.</p>
+  <p class="doc-meta">Free and open source. Windows 10 and 11.</p>
+
+  <div class="prose">
+
+<h2>Remove the app</h2>
+<pre class="code-block"><span class="c-d"># everything installed, with sizes</span>
+<span class="c-p">PS C:\&gt;</span> sifty apps list
+<span class="c-d"># preview, then uninstall through winget</span>
+<span class="c-p">PS C:\&gt;</span> sifty apps uninstall &quot;Some App&quot;
+<span class="c-p">PS C:\&gt;</span> sifty apps uninstall &quot;Some App&quot; --apply</pre>
+<p>Sifty prefers winget for uninstalls because it runs the app's real uninstaller the same way
+Settings does. You see exactly what will run before it runs.</p>
+
+<h2>Find the leftovers</h2>
+<pre class="code-block"><span class="c-d"># folders named after the app in AppData, ProgramData and the Start Menu</span>
+<span class="c-p">PS C:\&gt;</span> sifty apps leftovers &quot;Some App&quot; --publisher &quot;Some Company&quot;
+<span class="c-d"># move them to the Recycle Bin</span>
+<span class="c-p">PS C:\&gt;</span> sifty apps leftovers &quot;Some App&quot; --apply</pre>
+<p>Leftovers go to the Recycle Bin, so a wrong match costs you nothing.</p>
+
+<h2>Spot older clutter</h2>
+<ul><li><code>sifty apps orphaned-data</code> lists AppData folders that no installed app seems to own. It is read-only: you decide what to remove.</li><li><code>sifty apps orphans</code> finds broken entries in Installed Apps whose program no longer exists.</li></ul>
+
+    <h2>Questions</h2>
+    <h3>How do I remove leftover files after uninstalling a program?</h3>
+    <p>Run sifty apps leftovers with the app&#x27;s name (and publisher if you know it). It checks AppData, ProgramData and the Start Menu and moves matches to the Recycle Bin when you add --apply.</p>
+    <h3>Why does Sifty use winget to uninstall?</h3>
+    <p>winget runs each app&#x27;s own uninstaller, the same one Windows Settings uses, so nothing is ripped out half-way.</p>
+    <h3>Will it remove apps I did not choose?</h3>
+    <p>No. Sifty only uninstalls the app you name, and shows a preview first.</p>
+  </div>
+
+  <section class="cta">
+    <h2>Try it on your PC</h2>
+    <p>Free and open source. Everything runs as a preview first.</p>
+    <div class="install-pill">
+      <code>winget install Vortrix5.Sifty</code>
+      <button class="copy-btn" data-copy="winget install Vortrix5.Sifty" aria-label="Copy install command">copy</button>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://github.com/Vortrix5/sifty/releases/latest" rel="noopener">Download sifty.exe</a>
+      <a class="btn btn-ghost" href="https://github.com/Vortrix5/sifty" rel="noopener">Star on GitHub</a>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>Related</h2>
+    <ul class="related-list">
+      <li><a href="../guides/remove-leftover-files-after-uninstall.html">Remove leftover files after uninstall<span class="r-desc">Guide</span></a></li>
+      <li><a href="../guides/debloat-windows-11-safely.html">Remove preinstalled Windows apps safely<span class="r-desc">Guide</span></a></li>
+      <li><a href="windows-junk-cleaner.html">Junk file cleaner<span class="r-desc">A junk file cleaner you can undo</span></a></li>
+      <li><a href="windows-debloater.html">Windows debloater<span class="r-desc">Debloat Windows 11, then undo any of it</span></a></li>
+      <li><a href="disk-space-analyzer.html">Disk space analyzer<span class="r-desc">Find out what is filling your drive</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="../assets/logo.svg" alt="" width="22" height="22">
+      <span>© 2026 Amine Zouaoui. MIT licensed.</span>
+    </div>
+    <nav class="footer-links" aria-label="Project links">
+      <a href="../">Home</a>
+      <a href="./">Features</a>
+      <a href="../guides/">Guides</a>
+      <a href="https://github.com/Vortrix5/sifty" rel="noopener">GitHub</a>
+      <a href="https://pypi.org/project/sifty/" rel="noopener">PyPI</a>
+      <a href="https://github.com/Vortrix5/sifty/blob/main/SECURITY.md" rel="noopener">Security</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../app.js"></script>
+</body>
+</html>

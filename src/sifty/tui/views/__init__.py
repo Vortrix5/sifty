@@ -12,6 +12,7 @@ from __future__ import annotations
 from .ai import AIView
 from .apps import AppsView
 from .cleanup import CleanupView
+from .debloat import BloatwareView, DebloatView
 from .disk import DiskView
 from .group import (
     SUBVIEW_LABELS,
@@ -55,6 +56,8 @@ __all__ = [
     "AppsView",
     "StartupView",
     "ServicesView",
+    "DebloatView",
+    "BloatwareView",
     "UpdatesView",
     "ReportsView",
     "AIView",

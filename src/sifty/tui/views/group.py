@@ -17,6 +17,7 @@ from textual.widgets import TabbedContent, TabPane
 from .apps import AppsView
 from .base import BaseView
 from .cleanup import CleanupView
+from .debloat import BloatwareView, DebloatView
 from .junk import JunkView
 from .optimize import OptimizeView
 from .purge import PurgeView
@@ -79,6 +80,8 @@ class AppsSystemView(TabGroupView):
         ("updates", "Updates", UpdatesView),
         ("startup", "Startup", StartupView),
         ("services", "Services", ServicesView),
+        ("debloat", "Debloat", DebloatView),
+        ("bloatware", "Preinstalled", BloatwareView),
     ]
 
 
@@ -93,6 +96,8 @@ SUBVIEW_ROUTES: dict[str, tuple[str, str]] = {
     "updates": ("apps", "updates"),
     "startup": ("apps", "startup"),
     "services": ("apps", "services"),
+    "debloat": ("apps", "debloat"),
+    "bloatware": ("apps", "bloatware"),
 }
 
 # Friendly labels for the deep-link palette entries.
@@ -104,4 +109,6 @@ SUBVIEW_LABELS: dict[str, str] = {
     "updates": "Updates",
     "startup": "Startup",
     "services": "Services",
+    "debloat": "Debloat and privacy",
+    "bloatware": "Preinstalled apps",
 }

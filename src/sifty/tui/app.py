@@ -152,6 +152,12 @@ class SiftyApp(App):
         view_cls = VIEWS.get(group_key)
         if view_cls is None:
             return
+        # Keep the sidebar in step when navigation comes from elsewhere
+        # (the command palette, a button), not just from the sidebar itself.
+        keys = [k for k, _label in SECTIONS]
+        sidebar = self.query_one("#sidebar", ListView)
+        if group_key in keys and sidebar.index != keys.index(group_key):
+            sidebar.index = keys.index(group_key)
         content = self.query_one("#content", VerticalScroll)
         await content.remove_children()
         if issubclass(view_cls, TabGroupView):

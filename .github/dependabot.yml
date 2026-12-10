@@ -9,11 +9,14 @@ updates:
     commit-message:
       prefix: "(chore)"
 
-  # Keep Python dependencies (pyproject.toml) current.
+  # Python dependencies (pyproject.toml). Our requirements are minimums, and
+  # raising a minimum forces upgrades on users for no gain, so only propose a
+  # change when a new release falls outside the allowed range.
   - package-ecosystem: pip
     directory: "/"
     schedule:
       interval: weekly
+    versioning-strategy: increase-if-necessary
     open-pull-requests-limit: 5
     commit-message:
       prefix: "(chore)"

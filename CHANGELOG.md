@@ -4,6 +4,16 @@ All notable changes to Sifty. The format loosely follows
 [Keep a Changelog](https://keepachangelog.com); versions before the first
 public release were development milestones.
 
+## [0.10.1] - 2026-12
+
+### Fixed
+
+- **The TUI remembers your theme.** A theme picked from the command palette
+  used to reset on the next launch. It is now saved under `[tui] theme` in
+  config.toml (#55).
+- **`sifty organize preview --json`** prints the whole plan as JSON instead of
+  the table, and `[]` when there is nothing to move (thanks @Vivianlee77, #56).
+
 ## [0.10.0] - 2026-11
 
 ### Added

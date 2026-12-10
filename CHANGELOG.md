@@ -6,6 +6,8 @@ public release were development milestones.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12
+
 ### Added
 
 - **`sifty debloat`**: turn off Windows ads, tracking and AI extras with 22
@@ -21,6 +23,11 @@ public release were development milestones.
   them from the Microsoft Store.
 - **Debloat and Preinstalled tabs in the TUI**, under Apps.
 - **The AI agent can list, apply and undo tweaks**, by id from the catalog only.
+
+### Changed
+
+- **New look.** A new logo, app icon and installer artwork, and a rebuilt
+  website at sifty.tech with a page for each feature.
 
 ## [0.10.1] - 2026-12
 

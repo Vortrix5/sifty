@@ -112,3 +112,63 @@ class Run:
     items: int
     success: bool
     restorable: int   # count of trashed items not yet restored
+
+
+@dataclass(frozen=True)
+class RegValue:
+    """One registry value a tweak sets. ``name`` of "" is the key's default value."""
+
+    hive: str          # "HKCU" | "HKLM"
+    key: str
+    name: str
+    data: int | str
+    type: int = 4      # REG_DWORD (registry.REG_SZ is 1)
+
+
+@dataclass(frozen=True)
+class Tweak:
+    """A reversible Windows setting change from Sifty's fixed catalog."""
+
+    id: str
+    label: str
+    category: str                      # "privacy" | "ads" | "ai" | "ui"
+    description: str
+    values: tuple[RegValue, ...] = ()
+    services: tuple[str, ...] = ()     # optional services set to disabled
+    risk: str = "low"                  # "low" | "medium"
+    restart: str = ""                  # "" | "explorer" | "signout"
+    min_build: int = 0
+
+    @property
+    def requires_admin(self) -> bool:
+        return bool(self.services) or any(v.hive == "HKLM" for v in self.values)
+
+
+@dataclass
+class TweakStatus:
+    tweak: Tweak
+    state: str         # "applied" | "partial" | "default" | "n/a"
+    note: str = ""
+
+
+@dataclass(frozen=True)
+class BloatApp:
+    """A preinstalled Store app Sifty may remove for the current user."""
+
+    name: str                  # AppX package name, e.g. Microsoft.BingWeather
+    label: str
+    description: str
+    store_id: str | None = None   # Microsoft Store product id for reinstall
+    risk: str = "low"
+
+
+@dataclass
+class DebloatReport:
+    """What an apply/remove/undo did (or, in a dry run, would do)."""
+
+    done: list[str] = field(default_factory=list)
+    skipped: list[tuple[str, str]] = field(default_factory=list)   # (id, reason)
+    failed: list[tuple[str, str]] = field(default_factory=list)    # (id, error)
+    notes: list[str] = field(default_factory=list)
+    restart: set[str] = field(default_factory=set)
+    run_id: int | None = None

@@ -9,6 +9,7 @@ from rich.table import Table
 
 from ...console import confirm, console, success, warn
 from ...core import organize
+from .. import output
 
 app = typer.Typer(no_args_is_help=True, help="Organize files in a folder by type or date.")
 
@@ -42,6 +43,9 @@ def _run(path: Path, scheme: str, *, apply: bool, yes: bool) -> None:
         raise typer.Exit(1)
 
     moves = organize.plan_organization(path, scheme)
+    if not apply and output.json_enabled():
+        output.emit([{"src": str(move.src), "dest": str(move.dest)} for move in moves])
+        return
     if not moves:
         success("Nothing to organize - all files are already sorted.")
         return

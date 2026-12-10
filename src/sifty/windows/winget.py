@@ -44,3 +44,14 @@ def upgrade(upgrade_id: str | None = None) -> int:
     cmd += ["--id", upgrade_id] if upgrade_id else ["--all"]
     return subprocess.run(cmd, capture_output=True, text=True,
                           encoding="utf-8", errors="replace").returncode
+
+
+def install_store(store_id: str) -> tuple[int, str]:
+    """Install a Microsoft Store app by product id. Returns (returncode, output)."""
+    result = subprocess.run(
+        ["winget", "install", "--id", store_id, "--source", "msstore", "--silent",
+         "--accept-source-agreements", "--accept-package-agreements",
+         "--disable-interactivity"],
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+    return result.returncode, (result.stdout or "") + (result.stderr or "")

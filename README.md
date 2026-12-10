@@ -24,7 +24,9 @@
 **Sifty is an open-source maintenance tool for Windows that is built to be hard
 to misuse: it previews every change, deletes only to the Recycle Bin, and can
 undo any clean.** It clears junk and caches, analyzes disk usage, finds
-duplicate files, and manages apps, startup items and updates. It also cleans the
+duplicate files, and manages apps, startup items and updates. It can turn off
+Windows ads, tracking and AI extras and remove preinstalled apps, with an exact
+undo for every change. It also cleans the
 clutter other cleaners ignore: stray `node_modules` and build output, orphaned
 git worktrees, and bloated WSL2 disks. Drive it from a scriptable CLI or a
 full-screen terminal UI.
@@ -46,7 +48,10 @@ Sifty deletes files and changes system state, so it is built to be hard to misus
   clean.
 - **Protected paths.** `C:\Windows`, `Program Files`, `ProgramData`, the drive
   root and your profile root are refused even with `--apply --yes`.
-- **Audit log.** Every applied deletion is recorded in `%APPDATA%\sifty\audit.log`.
+- **Settings changes are snapshotted.** Before a debloat tweak writes anything,
+  Sifty saves the old value (or notes it didn't exist), so `sifty debloat undo`
+  puts it back exactly.
+- **Audit log.** Every applied deletion and tweak is recorded in `%APPDATA%\sifty\audit.log`.
 - **The AI never deletes anything.** It is advisory; high-risk tool calls
   always require your approval.
 
@@ -60,6 +65,7 @@ Sifty deletes files and changes system state, so it is built to be hard to misus
 | App uninstall + leftover scan | ✅ winget + leftovers | ✅ | ❌ | ✅ + leftovers | ❌ |
 | App updates | ✅ via winget | ✅ (paid) | ❌ | ❌ | ❌ |
 | Startup manager | ✅ reversible | ✅ | ❌ | ✅ | ❌ |
+| Privacy tweaks + bloatware removal | ✅ exact undo | ➖ | ❌ | ➖ | ❌ |
 | Dev artifact purge (node_modules, …) | ✅ | ❌ | ❌ | ❌ | ❌ |
 | Git worktree / WSL2 VHD cleanup | ✅ | ❌ | ❌ | ❌ | ❌ |
 | Local AI assistant | ✅ Ollama | ❌ | ❌ | ❌ | ❌ |
@@ -163,6 +169,15 @@ sifty startup disable "Spotify"      # reversible (sifty startup enable …)
 sifty services list                  # curated optional services + state
 sifty --admin services disable DiagTrack   # toggle one (needs admin)
 
+# Debloat & privacy (every change can be undone)
+sifty debloat list                   # ads, tracking, AI and Explorer tweaks + state
+sifty debloat show recall            # what a tweak changes, exactly
+sifty debloat apply --preset recommended          # preview
+sifty debloat apply --preset recommended --apply  # do it
+sifty debloat undo                   # put back the saved values
+sifty debloat apps list              # preinstalled Store apps you can remove
+sifty debloat apps remove Microsoft.BingNews --apply   # undo reinstalls it
+
 # History & undo
 sifty history                # what was cleaned + total space reclaimed
 sifty undo                   # restore the most recent clean from the Recycle Bin
@@ -209,8 +224,9 @@ Clean, Disk, Apps, Monitor, Reports, AI):
   at once; findings come with buttons that fix them right there (clean junk,
   clean stale downloads, apply updates, each behind a confirm).
 - **Clean**: Junk / Purge / Optimize / Smart cleanup under one roof (tabs); Purge groups artifact directories by type, largest first.
-- **Apps**: Installed / Updates / Startup / Services, with fuzzy filter,
-  sorting, bulk uninstall, and an automatic leftover scan after uninstalling.
+- **Apps**: Installed / Updates / Startup / Services / Debloat / Preinstalled,
+  with fuzzy filter, sorting, bulk uninstall, an automatic leftover scan after
+  uninstalling, and one-click privacy tweaks with Undo.
 - **AI**: an agentic chat where proposed tool runs show **Run/Skip buttons
   inline in the conversation**, and scan results carry follow-up action
   buttons. The conversation persists across restarts, and Sifty learns which

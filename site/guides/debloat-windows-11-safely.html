@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to debloat Windows 11 safely (and undo it) | Sifty</title>
+  <meta name="description" content="Turn off Windows 11 ads, tracking, Copilot and preinstalled apps without breaking anything. What each setting does, how to do it by hand, and how to undo every change.">
+  <link rel="canonical" href="https://sifty.tech/guides/debloat-windows-11-safely.html">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to debloat Windows 11 safely (and undo it)">
+  <meta property="og:description" content="Turn off Windows 11 ads, tracking, Copilot and preinstalled apps, with an exact undo for every change.">
+  <meta property="og:url" content="https://sifty.tech/guides/debloat-windows-11-safely.html">
+  <meta property="og:image" content="https://sifty.tech/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to debloat Windows 11 safely (and undo it)",
+    "description": "Turn off Windows 11 ads, tracking, Copilot and preinstalled apps, with an exact undo for every change.",
+    "author": { "@type": "Person", "name": "Amine Zouaoui" },
+    "image": "https://sifty.tech/assets/social-preview.png",
+    "mainEntityOfPage": "https://sifty.tech/guides/debloat-windows-11-safely.html"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sifty.tech/" },
+      { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://sifty.tech/guides/" },
+      { "@type": "ListItem", "position": 3, "name": "Debloat Windows 11 safely", "item": "https://sifty.tech/guides/debloat-windows-11-safely.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="nav-brand" href="../">
+    <img src="../assets/logo.png" alt="Sifty logo" width="28" height="28">
+    <span>sifty</span>
+  </a>
+  <nav class="nav-links" aria-label="Site sections">
+    <a href="../#features">Features</a>
+    <a href="../#safety">Safety</a>
+    <a href="../#install">Install</a>
+    <a href="../guides/">Guides</a>
+  </nav>
+  <a class="nav-gh" href="https://github.com/Vortrix5/sifty" rel="noopener">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    <span>GitHub</span>
+  </a>
+</header>
+
+<main class="doc">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../">Home</a><span class="sep">/</span><a href="../guides/">Guides</a><span class="sep">/</span><span>Debloat Windows 11 safely</span>
+  </nav>
+
+  <h1 class="doc-title">How to debloat Windows 11 safely (and undo it)</h1>
+  <p class="doc-lede">
+    A fresh Windows 11 install comes with ads in the Start menu, tips on the lock
+    screen, web results in search, Copilot on the taskbar and a pile of apps you
+    never asked for. You can turn almost all of it off. The trick is doing it in
+    a way you can take back if something you liked goes missing.
+  </p>
+  <p class="doc-meta">For Windows 10 and 11. Every change below can be undone.</p>
+
+  <div class="prose">
+    <h2>Why most debloat scripts are risky</h2>
+    <p>
+      Debloat scripts are popular for a reason: they flip dozens of settings in
+      one go. The problem is what happens afterwards. Most of them write registry
+      values without recording what was there before, so there is no clean way
+      back. Some go further and remove system components or block Windows Update,
+      which can leave you with a machine that misbehaves months later and no idea
+      why.
+    </p>
+    <p>
+      A safer approach sticks to settings Microsoft itself exposes (user settings
+      and documented policies), changes one thing at a time, and keeps a record
+      of the old value so it can be restored exactly.
+    </p>
+
+    <h2>What is worth turning off</h2>
+    <p>Most people want some mix of these:</p>
+    <ul>
+      <li><strong>Ads and suggestions</strong>: promoted apps in Start, lock screen
+        "fun facts", suggested content in Settings, the "finish setting up your
+        device" screen after updates, OneDrive promotions in File Explorer, and
+        sponsored apps Windows installs on its own.</li>
+      <li><strong>Tracking</strong>: the advertising ID, tailored experiences
+        based on diagnostic data, inking and typing personalisation, activity
+        history, and feedback prompts.</li>
+      <li><strong>AI and web extras</strong>: Bing results in Start search, the
+        Copilot button, and Recall snapshots on Copilot+ PCs.</li>
+      <li><strong>Preinstalled apps</strong>: News, Weather, Solitaire, Clipchamp,
+        Feedback Hub, Get Help, Teams, Phone Link and similar.</li>
+    </ul>
+    <p>
+      What you should <em>not</em> remove: the Microsoft Store, App Installer
+      (that is where <code>winget</code> lives), Windows Security, and the shared
+      runtime packages other apps depend on. Removing those breaks things in ways
+      that are tedious to fix.
+    </p>
+
+    <h2>The manual way</h2>
+    <p>
+      Most of these live in <strong>Settings &gt; Privacy &amp; security</strong>
+      and <strong>Settings &gt; Personalization</strong>, spread over a dozen
+      pages. A few have no switch at all and need a registry value. For example,
+      to keep Start search local you can set:
+    </p>
+    <pre class="code-block"><span class="c-p">PS C:\&gt;</span> reg add HKCU\Software\Policies\Microsoft\Windows\Explorer /v DisableSearchBoxSuggestions /t REG_DWORD /d 1 /f</pre>
+    <p>
+      Preinstalled apps can be removed for your account in PowerShell:
+    </p>
+    <pre class="code-block"><span class="c-p">PS C:\&gt;</span> Get-AppxPackage Microsoft.BingNews | Remove-AppxPackage</pre>
+    <div class="note warn">
+      <strong>Write down what you change.</strong> Before you edit a registry
+      value, note whether it existed and what it was set to. Without that, undoing
+      a change means guessing, and a policy key left behind makes Settings say
+      some options are "managed by your organization".
+    </div>
+
+    <h2>The safe way with Sifty</h2>
+    <p>
+      Sifty has a fixed list of these tweaks and shows which are already applied
+      on your PC:
+    </p>
+    <pre class="code-block"><span class="c-p">PS C:\&gt;</span> sifty debloat list
+<span class="c-p">PS C:\&gt;</span> sifty debloat show bing-search</pre>
+    <p>
+      Applying is a preview until you add <code>--apply</code>. The
+      <code>recommended</code> preset covers the ads, tracking and AI tweaks
+      most people want and leaves personal preferences, like showing hidden
+      files, alone:
+    </p>
+    <pre class="code-block"><span class="c-p">PS C:\&gt;</span> sifty debloat apply --preset recommended
+<span class="c-p">PS C:\&gt;</span> sifty debloat apply --preset recommended --apply</pre>
+    <p>
+      Before Sifty writes anything, it saves the old value, or the fact that the
+      value did not exist, and any keys it had to create. So undo is exact: old
+      values come back with their original type, new values are deleted, and the
+      keys Sifty created are removed.
+    </p>
+    <pre class="code-block"><span class="c-p">PS C:\&gt;</span> sifty debloat undo</pre>
+    <p>
+      Preinstalled apps work the same way. Only apps on Sifty's list can be
+      removed, the Store and core tools are never on it, and undo reinstalls them
+      from the Microsoft Store:
+    </p>
+    <pre class="code-block"><span class="c-p">PS C:\&gt;</span> sifty debloat apps list
+<span class="c-p">PS C:\&gt;</span> sifty debloat apps remove Microsoft.BingNews Clipchamp.Clipchamp --apply</pre>
+    <div class="note">
+      <strong>Heads up:</strong> a few tweaks (activity history, the diagnostic
+      data level, Widgets) are machine-wide policies and need an elevated
+      terminal: <code>sifty --admin debloat ...</code>. Add
+      <code>--restore-point</code> if you want a System Restore point as well.
+      Prefer clicking? <code>sifty tui</code> has the same tweaks under
+      Apps &gt; Debloat.
+    </div>
+
+    <h2>After you apply</h2>
+    <p>
+      Taskbar and File Explorer changes show up after Explorer restarts
+      (<code>--restart-explorer</code> does it for you), and search changes after
+      you sign out and back in. Big Windows feature updates occasionally reset a
+      setting or two; running <code>sifty debloat list</code> afterwards shows
+      anything that came back.
+    </p>
+  </div>
+
+  <section class="cta">
+    <h2>Debloat without the guesswork</h2>
+    <p>Every tweak is previewed first and can be undone exactly.</p>
+    <div class="install-pill">
+      <code>pipx install sifty</code>
+      <button class="copy-btn" data-copy="pipx install sifty" aria-label="Copy install command">copy</button>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://github.com/Vortrix5/sifty/releases/latest" rel="noopener">Download sifty.exe</a>
+      <a class="btn btn-ghost" href="https://github.com/Vortrix5/sifty" rel="noopener">Star on GitHub</a>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>Keep reading</h2>
+    <ul class="related-list">
+      <li><a href="remove-leftover-files-after-uninstall.html">Remove leftover files after uninstall<span class="r-desc">Clean up what uninstallers leave behind.</span></a></li>
+      <li><a href="what-to-delete-c-drive.html">What is safe to delete on your C: drive<span class="r-desc">The full tour of junk Windows accumulates.</span></a></li>
+      <li><a href="windows-temp-files-safe-to-delete.html">Are Windows temp files safe to delete?<span class="r-desc">What lives in Temp and what you can clear.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="../assets/logo.png" alt="" width="22" height="22">
+      <span>© 2026 Amine Zouaoui. MIT licensed.</span>
+    </div>
+    <nav class="footer-links" aria-label="Project links">
+      <a href="../">Home</a>
+      <a href="../guides/">Guides</a>
+      <a href="https://github.com/Vortrix5/sifty" rel="noopener">GitHub</a>
+      <a href="https://pypi.org/project/sifty/" rel="noopener">PyPI</a>
+      <a href="https://github.com/Vortrix5/sifty/blob/main/SECURITY.md" rel="noopener">Security</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../app.js"></script>
+</body>
+</html>

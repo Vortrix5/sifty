@@ -83,6 +83,15 @@ Anything else (`os.remove`, `shutil.rmtree`, …) is a bug.
 - **updates**: `winget` has no stable machine output, so we parse its fixed-column
   table by header offsets. This is the most brittle code in the repo and is the
   reason `test_updates.py` exists.
+- **debloat** (`core/tweaks.py`, `core/bloatware.py`): tweaks are data
+  (`Tweak` with `RegValue`s and optional services), and every key must sit under
+  `ALLOWED_ROOTS` (checked by a test and again at write time). Before each write,
+  the prior value, or the fact that it was absent, and any keys Sifty had to
+  create go into the `tweak_snapshots` table in `history.db`. Undo replays them
+  newest first: old values come back with their original type, absent values are
+  deleted, and created keys are removed only if empty. Store app removal is
+  current-user only, limited to a fixed catalog with a `NEVER_REMOVE` guard, and
+  undo reinstalls through winget's msstore source (or opens the Store page).
 - **organize**: plans `(src → dest)` moves and previews them; moves are reversible
   (into subfolders) so they don't go through the Recycle Bin, but still default to
   dry-run. `_unique_dest()` avoids clobbering.

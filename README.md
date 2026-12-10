@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo.png" alt="Sifty" width="200">
+  <img src="https://raw.githubusercontent.com/Vortrix5/sifty/main/docs/logo.png" alt="Sifty" width="200">
 </p>
 
 <h1 align="center">Sifty</h1>
@@ -35,7 +35,7 @@ The optional AI assistant runs **locally** via [Ollama]: nothing leaves your
 machine, and it only ever sees file *metadata* (names, sizes, paths), never file
 contents.
 
-![Sifty demo](docs/demo.gif)
+![Sifty demo](https://raw.githubusercontent.com/Vortrix5/sifty/main/docs/demo.gif)
 
 ## Safety first
 
@@ -277,7 +277,7 @@ src/sifty/
 Frontends depend on `core`; `core` depends on `windows`/`infra`; nothing
 imports upward. A GUI could call the same engine functions (`junk.scan`,
 `disk.find_duplicates`, `checkup.run_checkup`) without a rewrite. See
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the design rationale.
+[docs/ARCHITECTURE.md](https://github.com/Vortrix5/sifty/blob/main/docs/ARCHITECTURE.md) for the design rationale.
 
 ## Tests
 
@@ -287,10 +287,10 @@ imports upward. A GUI could call the same engine functions (`junk.scan`,
 
 The safety guardrails are the most heavily tested code in the repo; the Windows
 environment is mocked so the suite also runs on CI. See
-[CONTRIBUTING.md](CONTRIBUTING.md) to get involved.
+[CONTRIBUTING.md](https://github.com/Vortrix5/sifty/blob/main/CONTRIBUTING.md) to get involved.
 
 ## License
 
-[MIT](LICENSE) © Amine Zouaoui
+[MIT](https://github.com/Vortrix5/sifty/blob/main/LICENSE) © Amine Zouaoui
 
 [Ollama]: https://ollama.com

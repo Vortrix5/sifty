@@ -1,19 +1,20 @@
-<!-- Social-preview banner (1280x640). Embeds docs/logo-no-bg.png (transparent
-     icon) by relative path; re-render to docs/social-preview.png with headless
-     Chrome screenshotting this file at a 1280x640 window. -->
-<svg width="1280" height="640" viewBox="0 0 1280 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sifty: sift the junk from the keep">
-  <rect x="0" y="0" width="1280" height="640" fill="#152A4D"/>
-
-  <!-- icon (transparent, floats on the banner; content bbox sized to sit at ~370,320) -->
-  <image href="logo-no-bg.png" x="155" y="119" width="428" height="428"/>
-
-  <!-- wordmark -->
-  <text x="570" y="348" font-family="'Cascadia Code','JetBrains Mono',Consolas,'SF Mono',ui-monospace,monospace"
-        font-size="150" font-weight="700" letter-spacing="-3" fill="#E8ECF2">sifty</text>
-  <!-- terminal caret -->
-  <rect x="1016" y="258" width="22" height="92" rx="4" fill="#80d97a"/>
-
-  <!-- tagline -->
-  <text x="572" y="414" font-family="'Cascadia Code','JetBrains Mono',Consolas,'SF Mono',ui-monospace,monospace"
-        font-size="33" fill="#8B93A1" letter-spacing="0.5">sift the junk from the keep</text>
+<!-- Social-preview banner (1280x640), the source for docs/social-preview.png and
+     site/assets/social-preview.png. Re-render by screenshotting this file in a
+     headless browser at a 1280x640 window. -->
+<svg width="1280" height="640" viewBox="0 0 1280 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sifty: junk falls through, your stuff stays">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Geist+Mono:wght@400&amp;display=swap');
+      .d { font-family: 'Bricolage Grotesque', 'Segoe UI', sans-serif; font-weight: 800; letter-spacing: -0.035em; }
+      .m { font-family: 'Geist Mono', Consolas, monospace; }
+    </style>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.1" fill="#16264f"/></pattern>
+  </defs>
+  <rect width="1280" height="640" fill="#0a1430"/>
+  <rect width="1280" height="640" fill="url(#dots)"/>
+  <svg x="70" y="110" width="420" height="420" viewBox="0 0 64 64"><g transform="translate(5 -5.5)"><path d="M45 17c-5-5-21-6-23 3.5S44 30 42.5 41c-1.4 7.5-12 9.5-19 6.5" stroke="#3b6cff" stroke-width="7.5" fill="none" stroke-linecap="round"/><circle cx="16" cy="51" r="3.2" fill="#ffb35c"/><circle cx="10.5" cy="56.5" r="2.3" fill="#ffb35c"/><circle cx="7" cy="61" r="1.5" fill="#ffb35c"/></g></svg>
+  <text x="520" y="250" class="d" font-size="104" fill="#e9efff">sifty</text>
+  <text x="524" y="330" class="d" font-size="50" fill="#e9efff">Junk falls through.</text>
+  <text x="524" y="390" class="d" font-size="50" fill="#7fa3ff">Your stuff stays.</text>
+  <text x="526" y="462" class="m" font-size="22" fill="#ffb35c">FREE WINDOWS CLEANER &amp; DEBLOATER</text>
+  <text x="526" y="500" class="m" font-size="22" fill="#b5c2e3">Undo anything · open source · sifty.tech</text>
 </svg>

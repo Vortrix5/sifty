@@ -1,7 +1,9 @@
 name: PR title
 
+# Plain pull_request is enough: the title comes from the event payload and the
+# job never checks out the PR's code or needs a write token.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, reopened, synchronize]
 
 permissions:

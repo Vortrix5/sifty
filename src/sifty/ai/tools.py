@@ -459,6 +459,60 @@ def _handler_manage_service(args: dict) -> ToolResult:
     return ToolResult(summary=f"Could not set '{name}' to '{mode}' (valid modes: auto, manual, disabled).")
 
 
+def _handler_list_tweaks(args: dict) -> ToolResult:
+    from ..core import tweaks
+    category = args.get("category") or None
+    if category not in (None, *tweaks.CATEGORIES):
+        category = None
+    rows = [[st.tweak.id, st.tweak.label, st.state,
+             "admin" if st.tweak.requires_admin else ""]
+            for st in tweaks.list_status(category)]
+    pending = sum(1 for r in rows if r[2] in {"default", "partial"})
+    return ToolResult(
+        summary=f"{len(rows)} privacy/debloat tweak(s), {pending} not applied yet. Shown to the "
+                f"user as a table. Only these ids can be passed to apply_tweaks. Presets: "
+                f"{', '.join(tweaks.PRESETS)}.",
+        title="Debloat and privacy tweaks", columns=["ID", "Tweak", "State", "Needs"], rows=rows,
+    )
+
+
+def _handler_apply_tweaks(args: dict) -> ToolResult:
+    from ..core import tweaks
+    ids = [str(i) for i in args.get("ids") or []]
+    preset = args.get("preset") or None
+    try:
+        chosen = tweaks.resolve(ids, preset)
+    except ValueError as exc:
+        return ToolResult(summary=f"{exc} Use list_tweaks to see valid ids.")
+    if not chosen:
+        return ToolResult(summary="No tweaks given. Pass ids from list_tweaks or a preset.")
+    report = tweaks.apply(chosen, dry_run=False)
+    parts = [f"Applied {len(report.done)} tweak(s)" + (f": {', '.join(report.done)}" if report.done else "")]
+    if report.skipped:
+        parts.append("skipped " + ", ".join(f"{i} ({r})" for i, r in report.skipped))
+    if report.failed:
+        parts.append("failed " + ", ".join(f"{i} ({e})" for i, e in report.failed))
+    if report.restart:
+        parts.append("the user needs to " + " and ".join(
+            tweaks.RESTART_HINTS[r] for r in sorted(report.restart)) + " to see some changes")
+    return ToolResult(summary="; ".join(parts) + ". All of it can be undone with undo_tweaks "
+                              "or `sifty debloat undo`.")
+
+
+def _handler_undo_tweaks(args: dict) -> ToolResult:
+    from ..core import tweaks
+    ids = [str(i) for i in args.get("ids") or []] or None
+    report = tweaks.undo(ids=ids)
+    if not (report.done or report.skipped or report.failed):
+        return ToolResult(summary="Nothing recorded to undo.")
+    parts = [f"Restored {len(report.done)}" + (f": {', '.join(report.done)}" if report.done else "")]
+    if report.skipped:
+        parts.append("skipped " + ", ".join(f"{i} ({r})" for i, r in report.skipped))
+    if report.failed:
+        parts.append("failed " + ", ".join(f"{i} ({e})" for i, e in report.failed))
+    return ToolResult(summary="; ".join(parts) + ".")
+
+
 def _handler_compact_virtual_disks(_args: dict) -> ToolResult:
     from ..core.optimize import list_operations, run_op
     from ..windows.admin import is_admin
@@ -774,6 +828,50 @@ TOOLS: list[Tool] = [
         },
         risk="high",
         handler=_handler_manage_service,
+    ),
+    Tool(
+        name="list_tweaks",
+        description="List Sifty's reversible privacy and debloat tweaks (ads, tracking, Copilot, Bing in Start, Explorer settings) and whether each is applied.",
+        parameters={
+            "type": "object",
+            "properties": {
+                "category": {"type": "string", "enum": ["privacy", "ads", "ai", "ui"],
+                             "description": "Only this category (optional)"}
+            },
+            "required": [],
+        },
+        risk="read",
+        handler=_handler_list_tweaks,
+    ),
+    Tool(
+        name="apply_tweaks",
+        description="Apply privacy/debloat tweaks by id from list_tweaks, or a preset (privacy, no-ads, recommended). Sifty saves the old values first, so every change can be undone.",
+        parameters={
+            "type": "object",
+            "properties": {
+                "ids": {"type": "array", "items": {"type": "string"},
+                        "description": "Tweak ids from list_tweaks, e.g. ['advertising-id']"},
+                "preset": {"type": "string", "enum": ["privacy", "no-ads", "recommended"],
+                           "description": "A built-in preset instead of (or as well as) ids"},
+            },
+            "required": [],
+        },
+        risk="high",
+        handler=_handler_apply_tweaks,
+    ),
+    Tool(
+        name="undo_tweaks",
+        description="Undo debloat changes: put back the saved settings (and reinstall removed apps). Without ids, undoes the last debloat run.",
+        parameters={
+            "type": "object",
+            "properties": {
+                "ids": {"type": "array", "items": {"type": "string"},
+                        "description": "Tweak ids to undo (optional)"}
+            },
+            "required": [],
+        },
+        risk="low",
+        handler=_handler_undo_tweaks,
     ),
     Tool(
         name="compact_virtual_disks",

@@ -75,6 +75,7 @@ _TOOL_ACTIONS: dict[str, tuple[str, str]] = {
     "find_large_files": ("Review large files…", "cleanup"),
     "list_services": ("Open Services…", "services"),
     "find_orphaned_app_data": ("Open Apps…", "apps"),
+    "list_tweaks": ("Open Debloat…", "debloat"),
 }
 
 

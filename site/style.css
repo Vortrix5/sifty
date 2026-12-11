@@ -561,3 +561,7 @@ code, kbd {
   html { scroll-behavior: auto; }
   .fall, .dash, .bob, .grow, .lift, .float { animation: none; }
 }
+
+/* ---------- product tour video ---------- */
+
+.demo-video { display: block; width: 100%; height: auto; margin: 0 0 1.8rem; background: #0b1636; border: 1px solid var(--line); border-radius: 10px; }

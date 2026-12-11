@@ -54,4 +54,12 @@
       })
       .catch(function () {});
   }
+
+  /* ---------- tour video: no autoplay for people who asked for less motion ---------- */
+  var tour = document.querySelector(".demo-video");
+  if (tour && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    tour.removeAttribute("autoplay");
+    tour.pause();
+    tour.controls = true;
+  }
 })();

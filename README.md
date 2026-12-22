@@ -257,6 +257,8 @@ sifty config edit                             # or open config.toml in your edit
 
 Settings live in `%APPDATA%\sifty\config.toml`; `sifty config set` only writes
 the keys you change, so defaults keep flowing through on upgrades.
+See the [configuration reference](https://github.com/Vortrix5/sifty/blob/main/docs/CONFIGURATION.md)
+for each setting's type, default and effect.
 
 ## Architecture
 
